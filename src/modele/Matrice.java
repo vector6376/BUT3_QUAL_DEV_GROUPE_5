@@ -17,38 +17,24 @@ public class Matrice {
     }
 
     private void initialiserCases() {
-        cases.clear();
+        getCases().clear();
 
-        for (int x = 0; x < nb_lignes; x++) {
-            for (int y = 0; y < nb_colonnes; y++) {
-                cases.add(new Case(x, y));
+        for (int x = 0; x < getNb_lignes(); x++) {
+            for (int y = 0; y < getNb_colonnes(); y++) {
+                getCases().add(new Case(x, y));
             }
         }
     }
 
-    // Méthode pour vérifier que la matrice est correctement initialisée
-    public boolean verifierMatrice() {
-        // Vérifie que le nombre de cases est correct
-        // et que chaque case a les bonnes coordonnées
-        if (cases.size() != nb_lignes * nb_colonnes) {
-            return false;
-        }
-
-        for (int x = 0; x < nb_lignes; x++) {
-            for (int y = 0; y < nb_colonnes; y++) {
-                boolean caseTrouvee = false;
-                for (Case c : cases) {
-                    if (c.getX() == x && c.getY() == y) {
-                        caseTrouvee = true;
-                        break;
-                    }
-                }
-                if (!caseTrouvee) {
-                    return false;
-                }
-            }
-        }
-        return true;
+    public List<Case> getCases() {
+        return cases;
     }
 
+    public int getNb_lignes() {
+        return nb_lignes;
+    }
+
+    public int getNb_colonnes() {
+        return nb_colonnes;
+    }
 }
