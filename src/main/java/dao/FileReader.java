@@ -11,11 +11,11 @@ public class FileReader {
 	public String read() throws FileNotFoundException {
 		File doc = new File(MY_FILE);
 		Scanner obj = new Scanner(doc);
-		String line = "";
+		StringBuilder line = new StringBuilder();
 		while (obj.hasNextLine()) {
-			line += obj.nextLine();
+			line.append(obj.nextLine());
 		}
 		obj.close();
-		return line;
+		return line.toString();
 	}
 }
