@@ -4,7 +4,7 @@ public enum EDeplacement {
 
 	A(1), G(0), D(0);
 
-	private int nombreCases;
+	private final int nombreCases;
 
 	public int getNombreCases() {
 		return nombreCases;

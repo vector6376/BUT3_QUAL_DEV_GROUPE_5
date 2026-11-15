@@ -10,7 +10,7 @@ import strategie.StrategieDeplacement;
 /** Robot tondeuse : son mode détermine sa stratégie de déplacement. */
 public class Tondeuse implements IRobot {
     private Grille pelouse;
-    private Case caseDepart;
+    private final Case caseDepart;
     private Case caseFinale;
     private EDirection sens;
     private EModeDeplacement modeDeplacement;

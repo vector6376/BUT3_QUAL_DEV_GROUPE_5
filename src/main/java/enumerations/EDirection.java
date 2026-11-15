@@ -4,7 +4,7 @@ public enum EDirection {
 
 	NORTH("N"), EAST("E"), WEST("W"), SOUTH("S");
 
-	private String code;
+	private final String code;
 
 	protected String getCode() {
 		return code;
