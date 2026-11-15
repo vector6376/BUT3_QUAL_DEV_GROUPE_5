@@ -25,6 +25,16 @@ public class Grille {
         return this.cases.get(x * (maxY + 1) + y);
 	}
 
+	/** Marque une case de la grille comme obstacle. */
+	public void ajouterObstacle(int x, int y) {
+		getCase(x, y).setObstacle(true);
+	}
+
+	/** Indique si la case aux coordonnées données contient un obstacle. */
+	public boolean estObstacle(int x, int y) {
+		return getCase(x, y).isObstacle();
+	}
+
 	public Grille(int lignes, int colonnes) {
 		initGrille(lignes, colonnes);
 	}

@@ -4,6 +4,7 @@ public class Case {
 
 	private int x;
 	private int y;
+	private boolean obstacle;
 	
 	public int getX() {
 		return x;
@@ -12,6 +13,10 @@ public class Case {
 	public int getY() {
 		return y;
 	}
+
+	public boolean isObstacle() { return obstacle; }
+
+	public void setObstacle(boolean obstacle) { this.obstacle = obstacle; }
 	
 	public Case(int x, int y) {
 		this.x = x;

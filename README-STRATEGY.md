@@ -8,23 +8,21 @@
 - `DeplacementStandard` conserve `A` = avancer d'une case, `G` et `D` = tourner de 90°.
 - `DeplacementRapide` donne `A` = avancer de deux cases. Les rotations sont inchangées.
 - `Tondeuse` porte le **paramètre** `EModeDeplacement` (`STANDARD` ou `RAPIDE`). Le constructeur historique conserve STANDARD par défaut. `setModeDeplacement(...)` permet un changement pendant l'exécution.
+- `Aspirateur` possède une stratégie dédiée : la commande `A` le fait avancer jusqu'à la case précédant un obstacle ou le bord de la grille. Les rotations restent de 90°.
+- `Grille.ajouterObstacle(x, y)` marque une case comme obstacle ; `estObstacle(x, y)` permet de le vérifier.
 - `Grille.getCase` vérifie explicitement les limites de la grille, y compris les coordonnées négatives.
 
 ## Architecture
 
 ```text
 RobotManager ----> IRobot <---- Tondeuse
-                       |               |
-                       |               +-- EModeDeplacement
-                       v
-                StrategieDeplacement (interface)
-                       ^
+                       |               +-- stratégie existante
                        |
-               DeplacementStandard
-                       ^
-                       |
-                DeplacementRapide
+                       +---------- Aspirateur
+                                       +-- DeplacementAspirateur
 ```
+
+Le gestionnaire délègue au contrat commun `IRobot`. L'aspirateur a sa stratégie dédiée ; le comportement de la tondeuse reste inchangé.
 
 Le gestionnaire ignore la logique de mouvement : il délègue à l'objet `StrategieDeplacement` fourni par le robot.
 
