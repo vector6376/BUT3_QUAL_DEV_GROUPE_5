@@ -7,14 +7,14 @@ import strategie.StrategieDeplacement;
 
 /** Robot aspirateur, dont le déplacement avance jusqu'au prochain obstacle. */
 public class Aspirateur implements IRobot {
-    private final Grille grille;
+    private final Grille2D grille;
     private Case caseFinale;
     private EDirection sens;
     private final StrategieDeplacement strategieDeplacement;
 
     /** Crée un aspirateur avec sa stratégie de déplacement dédiée. */
     public Aspirateur(int lignes, int colonnes, int posX, int posY, EDirection sens) {
-        this.grille = new Grille(lignes, colonnes);
+        this.grille = new Grille2D(lignes, colonnes);
         this.caseFinale = grille.getCase(posX, posY);
         setSens(sens);
         this.strategieDeplacement = new DeplacementAspirateur();
@@ -40,7 +40,7 @@ public class Aspirateur implements IRobot {
         this.caseFinale = caseFinale;
     }
 
-    @Override public Grille getGrille() { return grille; }
+    @Override public Grille2D getGrille() { return grille; }
     @Override public StrategieDeplacement getStrategieDeplacement() { return strategieDeplacement; }
 
     @Override
