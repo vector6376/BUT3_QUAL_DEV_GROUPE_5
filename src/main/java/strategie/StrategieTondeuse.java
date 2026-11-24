@@ -5,7 +5,6 @@ import enumerations.EDirection;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
-/** Stratégie de la tondeuse (logique historique) : avancer d'une case, pivoter de 90 degrés. */
 public class StrategieTondeuse implements StrategieDeplacement {
 
     @Override

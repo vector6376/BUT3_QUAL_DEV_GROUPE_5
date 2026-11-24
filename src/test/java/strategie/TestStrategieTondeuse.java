@@ -11,7 +11,6 @@ import static enumerations.EDeplacement.*;
 import static enumerations.EDirection.*;
 import static org.junit.Assert.*;
 
-/** Tests unitaires de la stratégie de la tondeuse, appelée sans passer par RobotManager. */
 public class TestStrategieTondeuse {
 
     private StrategieTondeuse strategie;
