@@ -3,7 +3,7 @@ package modele;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Grille {
+public class Grille2D {
 
 	// Une grille contient un ensemble de cases.
 	private List<Case> cases;
@@ -35,7 +35,7 @@ public class Grille {
 		return getCase(x, y).isObstacle();
 	}
 
-	public Grille(int lignes, int colonnes) {
+	public Grille2D(int lignes, int colonnes) {
 		initGrille(lignes, colonnes);
 	}
 

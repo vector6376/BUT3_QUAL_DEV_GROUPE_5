@@ -35,6 +35,31 @@ public class Drone {
         this.enVol = false;
     }
 
+    /** Fait monter le drone de la distance donnée ; ignoré si hors périmètre ou au sol. */
+    public void monter(int distance) {
+        deplacerZ(distance);
+    }
+
+    /** Fait descendre le drone de la distance donnée ; ignoré si hors périmètre ou au sol. */
+    public void descendre(int distance) {
+        deplacerZ(-distance);
+    }
+
+    /** Le drone reste en vol stationnaire : sa position ne change pas. */
+    public void volStationnaire() {
+        // Aucun changement de position : le drone fait du surplace.
+    }
+
+    private void deplacerZ(int delta) {
+        if (!enVol) {
+            return;
+        }
+        Position3D cible = new Position3D(position.getX(), position.getY(), position.getZ() + delta);
+        if (perimetre.contient(cible)) {
+            this.position = cible;
+        }
+    }
+
     public Position3D getPosition() { return position; }
     public void setPosition(Position3D position) { this.position = position; }
     public Position3D getPositionInitiale() { return positionInitiale; }

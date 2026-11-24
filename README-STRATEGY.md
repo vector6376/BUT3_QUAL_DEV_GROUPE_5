@@ -5,7 +5,7 @@
 - `IRobot` expose `getStrategieDeplacement()`.
 - `RobotManager` est le **contexte** : il délègue la commande à la stratégie de son robot.
 - `StrategieDeplacement` est l'interface du pattern.
-- `DeplacementStandard` conserve `A` = avancer d'une case, `G` et `D` = tourner de 90°.
+- `StrategieTondeuse` conserve `A` = avancer d'une case, `G` et `D` = tourner de 90°.
 - `DeplacementRapide` donne `A` = avancer de deux cases. Les rotations sont inchangées.
 - `Tondeuse` porte le **paramètre** `EModeDeplacement` (`STANDARD` ou `RAPIDE`). Le constructeur historique conserve STANDARD par défaut. `setModeDeplacement(...)` permet un changement pendant l'exécution.
 - `Aspirateur` possède une stratégie dédiée : la commande `A` le fait avancer jusqu'à la case précédant un obstacle ou le bord de la grille. Les rotations restent de 90°.
@@ -29,8 +29,38 @@ Le gestionnaire ignore la logique de mouvement : il délègue à l'objet `Strate
 ## Exécuter
 
 - Projet Maven Java 8+.
-- `mvn test` : exécute `TestTondeuse` et `TestGrille` avec JUnit 4.
+- `mvn test` : exécute `TestTondeuse`, `TestAspirateur` et `TestGrille` avec JUnit 4.13.2.
+- `mvn verify` : exécute les tests et génère le rapport de couverture JaCoCo dans `target/site/jacoco/index.html`.
 - `mvn exec:java -Dexec.mainClass=start.DemarreTondeuse` (si le plugin exec Maven est disponible), ou exécuter `DemarreTondeuse.main()` depuis IntelliJ.
+
+## Mesures de départ (T1)
+
+Relevé fait le 24/11/2026 sur la branche `Anass` après fusion de `main`, avec `mvn clean verify` (JUnit 4.13.2, JaCoCo 0.8.12). Le rapport est dans `target/site/jacoco/index.html`.
+
+**Tests : 15, tous verts**
+
+| Classe de test | Tests |
+|---|---|
+| `TestTondeuse` | 11 |
+| `TestAspirateur` | 3 |
+| `TestGrille` | 1 |
+
+**Couverture globale**
+
+| Instructions | Branches | Lignes | Méthodes |
+|---|---|---|---|
+| 64,0 % (639/998) | 58,4 % (45/77) | 67,3 % (150/223) | 69,7 % (46/66) |
+
+**Classes les moins couvertes** (lignes)
+
+| Classe | Lignes | Remarque |
+|---|---|---|
+| `Grille3D` | 0 % (0/18) | aucun test |
+| `FileReader`, `ReadFile`, `DemarreTondeuse` | 0 % | lecture de fichier et `main` de démo |
+| `Aspirateur` | 76,2 % | validations `null` non testées |
+| `DeplacementAspirateur` | 81,5 % | branches d'erreur non testées |
+| `Tondeuse` | 83,8 % | |
+| `StrategieTondeuse` | 86,8 % | |
 
 ## Scénarios couverts
 
