@@ -1,4 +1,10 @@
 package exceptions;
 
-public class DeplacementInvalideException {
+public class DeplacementInvalideException extends Exception {
+
+    private static final long serialVersionUID = 1L;
+
+    public DeplacementInvalideException(String message) {
+        super(message);
+    }
 }
