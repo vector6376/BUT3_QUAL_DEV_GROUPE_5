@@ -4,7 +4,7 @@ import enumerations.EDirection;
 import enumerations.EModeDeplacement;
 import interfaces.IRobot;
 import strategie.DeplacementRapide;
-import strategie.DeplacementStandard;
+import strategie.StrategieTondeuse;
 import strategie.StrategieDeplacement;
 
 /** Robot tondeuse : son mode détermine sa stratégie de déplacement. */
@@ -42,7 +42,7 @@ public class Tondeuse implements IRobot {
         this.modeDeplacement = modeDeplacement;
         switch (modeDeplacement) {
             case STANDARD:
-                this.strategieDeplacement = new DeplacementStandard();
+                this.strategieDeplacement = new StrategieTondeuse();
                 break;
             case RAPIDE:
                 this.strategieDeplacement = new DeplacementRapide();

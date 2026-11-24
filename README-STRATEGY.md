@@ -5,7 +5,7 @@
 - `IRobot` expose `getStrategieDeplacement()`.
 - `RobotManager` est le **contexte** : il délègue la commande à la stratégie de son robot.
 - `StrategieDeplacement` est l'interface du pattern.
-- `DeplacementStandard` conserve `A` = avancer d'une case, `G` et `D` = tourner de 90°.
+- `StrategieTondeuse` conserve `A` = avancer d'une case, `G` et `D` = tourner de 90°.
 - `DeplacementRapide` donne `A` = avancer de deux cases. Les rotations sont inchangées.
 - `Tondeuse` porte le **paramètre** `EModeDeplacement` (`STANDARD` ou `RAPIDE`). Le constructeur historique conserve STANDARD par défaut. `setModeDeplacement(...)` permet un changement pendant l'exécution.
 - `Aspirateur` possède une stratégie dédiée : la commande `A` le fait avancer jusqu'à la case précédant un obstacle ou le bord de la grille. Les rotations restent de 90°.
@@ -60,7 +60,7 @@ Relevé fait le 24/11/2026 sur la branche `Anass` après fusion de `main`, avec 
 | `Aspirateur` | 76,2 % | validations `null` non testées |
 | `DeplacementAspirateur` | 81,5 % | branches d'erreur non testées |
 | `Tondeuse` | 83,8 % | |
-| `DeplacementStandard` | 86,8 % | |
+| `StrategieTondeuse` | 86,8 % | |
 
 ## Scénarios couverts
 
