@@ -13,7 +13,7 @@ public class Grille2D {
 		return cases.size();
 	}
 
-	/*
+	/**
 	 * @return : La case de coordonnées x et y.
 	 */
 	public Case getCase(int x, int y) {
@@ -40,7 +40,7 @@ public class Grille2D {
 	}
 
 	/*
-	 * Initialisation de la grille ...
+	 * Initialisation de la grille...
 	 */
 	private void initGrille(int lignes, int colonnes) {
 		cases = new ArrayList<>();
