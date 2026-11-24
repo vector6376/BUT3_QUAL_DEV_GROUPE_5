@@ -8,7 +8,7 @@ import modele.Case;
 
 /** L'aspirateur avance jusqu'à la case précédant un obstacle ou le bord de la grille. */
 public class DeplacementAspirateur implements StrategieDeplacement {
-    private final DeplacementStandard rotations = new DeplacementStandard();
+    private final StrategieTondeuse rotations = new StrategieTondeuse();
 
     @Override
     public void deplacer(IRobot robot, EDeplacement commande) throws DeplacementException {

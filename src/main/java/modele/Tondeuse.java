@@ -4,12 +4,12 @@ import enumerations.EDirection;
 import enumerations.EModeDeplacement;
 import interfaces.IRobot;
 import strategie.DeplacementRapide;
-import strategie.DeplacementStandard;
+import strategie.StrategieTondeuse;
 import strategie.StrategieDeplacement;
 
 /** Robot tondeuse : son mode détermine sa stratégie de déplacement. */
 public class Tondeuse implements IRobot {
-    private Grille pelouse;
+    private Grille2D pelouse;
     private final Case caseDepart;
     private Case caseFinale;
     private EDirection sens;
@@ -23,7 +23,7 @@ public class Tondeuse implements IRobot {
 
     public Tondeuse(int lignes, int colonnes, int posX, int posY,
                     EDirection sens, EModeDeplacement modeDeplacement) {
-        this.pelouse = new Grille(lignes, colonnes);
+        this.pelouse = new Grille2D(lignes, colonnes);
         this.caseDepart = pelouse.getCase(posX, posY);
         this.caseFinale = caseDepart;
         setSens(sens);
@@ -42,7 +42,7 @@ public class Tondeuse implements IRobot {
         this.modeDeplacement = modeDeplacement;
         switch (modeDeplacement) {
             case STANDARD:
-                this.strategieDeplacement = new DeplacementStandard();
+                this.strategieDeplacement = new StrategieTondeuse();
                 break;
             case RAPIDE:
                 this.strategieDeplacement = new DeplacementRapide();
@@ -74,8 +74,8 @@ public class Tondeuse implements IRobot {
         }
         this.caseFinale = caseFinale;
     }
-    @Override public Grille getGrille() { return pelouse; }
-    public void setPelouse(Grille pelouse) { this.pelouse = pelouse; }
+    @Override public Grille2D getGrille() { return pelouse; }
+    public void setPelouse(Grille2D pelouse) { this.pelouse = pelouse; }
     public Case getCaseDepart() { return caseDepart; }
 
     @Override

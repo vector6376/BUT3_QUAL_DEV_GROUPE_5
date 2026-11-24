@@ -6,12 +6,12 @@ import org.junit.Test;
 
 public class TestGrille {
 
-    private Grille grille;
+    private Grille2D grille;
 
     @Before
     public void setUp() {
         // Création d'une grille de 5 * 5 = 25 cases
-        this.grille = new Grille(5,5);
+        this.grille = new Grille2D(5,5);
     }
 
     @Test
