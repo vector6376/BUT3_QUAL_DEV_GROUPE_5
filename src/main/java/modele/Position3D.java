@@ -2,6 +2,7 @@ package modele;
 
 import java.util.Objects;
 
+/** Représente une position dans l'espace à l'aide des coordonnées X, Y et Z. */
 public class Position3D {
     private final int x;
     private final int y;
