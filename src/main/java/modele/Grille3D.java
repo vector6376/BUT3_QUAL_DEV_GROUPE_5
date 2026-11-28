@@ -3,11 +3,7 @@ package modele;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Grille2D 3D : la couche z = 0 réutilise directement Grille2D (héritage).
- * Les couches z > 0 sont des Grille2D 2D supplémentaires empilées en interne,
- * ce qui évite de redupliquer la logique de Grille2D (bornes, obstacles, Case).
- */
+/** grille composée de couches pour chaque altitude */
 public class Grille3D extends Grille2D {
 
 	private final List<Grille2D> couches;
@@ -33,12 +29,12 @@ public class Grille3D extends Grille2D {
 		return getCouche(z).getCase(x, y);
 	}
 
-	/** Marque une case de la grille comme obstacle. */
+	/** ajoute un obstacle à la position indiquée */
 	public void ajouterObstacle(int x, int y, int z) {
 		getCouche(z).ajouterObstacle(x, y);
 	}
 
-	/** Indique si la case aux coordonnées données contient un obstacle. */
+	/** indique si la position contient un obstacle */
 	public boolean estObstacle(int x, int y, int z) {
 		return getCouche(z).estObstacle(x, y);
 	}

@@ -38,7 +38,7 @@ public class PilotageDroneService {
         int y = depart.getY();
         int z = depart.getZ();
 
-        while (z != cible.getZ()) {
+        while (z < cible.getZ()) {
             z += Integer.compare(cible.getZ(), z);
             etapes.add(new Position3D(x, y, z));
         }
@@ -59,6 +59,11 @@ public class PilotageDroneService {
             etapes.add(new Position3D(x, y, z));
         }
 
+        while (z > cible.getZ()) {
+            z += Integer.compare(cible.getZ(), z);
+            etapes.add(new Position3D(x, y, z));
+        }
+
         return etapes;
     }
 
@@ -67,7 +72,27 @@ public class PilotageDroneService {
             if (!drone.getPerimetre().contient(etape)) {
                 throw new DeplacementInvalideException("Étape intermédiaire hors du périmètre autorisé");
             }
-            drone.setPosition(etape);
+            Position3D position = drone.getPosition();
+            try {
+                int deltaX = Math.subtractExact(etape.getX(), position.getX());
+                int deltaY = Math.subtractExact(etape.getY(), position.getY());
+                int deltaZ = Math.subtractExact(etape.getZ(), position.getZ());
+
+                if (deltaZ > 0) {
+                    drone.monter(deltaZ);
+                } else if (deltaZ < 0) {
+                    drone.descendre(Math.negateExact(deltaZ));
+                } else if (deltaX != 0 && deltaY != 0) {
+                    drone.deplacerDiagonalement(deltaX, deltaY);
+                } else {
+                    drone.deplacerHorizontalement(deltaX, deltaY);
+                }
+            } catch (ArithmeticException | IllegalArgumentException | IllegalStateException e) {
+                throw new DeplacementInvalideException("Étape de déplacement impossible", e);
+            }
+            if (!etape.equals(drone.getPosition())) {
+                throw new DeplacementInvalideException("Étape de déplacement refusée par le drone");
+            }
         }
     }
 

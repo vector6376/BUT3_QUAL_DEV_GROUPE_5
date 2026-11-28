@@ -1,18 +1,25 @@
 package modele;
 
 import enumerations.EDirection;
+import strategie.StrategieDeplacementDrone;
 
-/** Modèle d'un drone évoluant dans un périmètre tridimensionnel. */
+/** drone limité à un périmètre 3d */
 public class Drone {
     private Position3D position;
     private final Position3D positionInitiale;
     private final Perimetre perimetre;
+    private final StrategieDeplacementDrone strategieDeplacement;
     private EDirection sens;
     private boolean enVol;
 
     public Drone(Position3D positionInitiale, Perimetre perimetre, EDirection sens) {
-        if (positionInitiale == null || perimetre == null || sens == null) {
-            throw new IllegalArgumentException("La position, le périmètre et l'orientation sont obligatoires");
+        this(positionInitiale, perimetre, sens, new StrategieDeplacementDrone());
+    }
+
+    public Drone(Position3D positionInitiale, Perimetre perimetre, EDirection sens,
+                 StrategieDeplacementDrone strategieDeplacement) {
+        if (positionInitiale == null || perimetre == null || sens == null || strategieDeplacement == null) {
+            throw new IllegalArgumentException("La position, le périmètre, l'orientation et la stratégie sont obligatoires");
         }
         if (!perimetre.contient(positionInitiale)) {
             throw new IllegalArgumentException("La position initiale doit être dans le périmètre autorisé");
@@ -20,6 +27,7 @@ public class Drone {
         this.positionInitiale = positionInitiale;
         this.position = positionInitiale;
         this.perimetre = perimetre;
+        this.strategieDeplacement = strategieDeplacement;
         this.sens = sens;
         this.enVol = positionInitiale.getZ() > 0;
     }
@@ -28,7 +36,7 @@ public class Drone {
         return position;
     }
 
-    /** Met à jour la position si elle reste dans le périmètre autorisé. */
+    /** change la position si elle reste dans le périmètre */
     public void setPosition(Position3D position) {
         if (position == null || !perimetre.contient(position)) {
             throw new IllegalArgumentException("La position doit être dans le périmètre autorisé");
@@ -37,7 +45,7 @@ public class Drone {
         this.enVol = position.getZ() > 0;
     }
 
-    /** Fait monter le drone d'une unité, s'il est au sol et que la zone l'autorise. */
+    /** décolle en montant une unité si le périmètre le permet */
     public void decoller() {
         if (enVol) {
             throw new IllegalStateException("Le drone est déjà en vol");
@@ -49,7 +57,7 @@ public class Drone {
         setPosition(positionDecollage);
     }
 
-    /** Ramène le drone au sol à ses coordonnées X et Y actuelles. */
+    /** atterrit sans changer les coordonnées x et y */
     public void atterrir() {
         if (!enVol) {
             throw new IllegalStateException("Le drone est déjà au sol");
@@ -61,19 +69,22 @@ public class Drone {
         setPosition(positionAtterrissage);
     }
 
-    /** Fait monter le drone de la distance donnée ; déplacement ignoré hors périmètre ou au sol. */
+    /** monte en vol si le périmètre le permet */
     public void monter(int distance) {
         deplacerZ(distance);
     }
 
-    /** Fait descendre le drone de la distance donnée ; déplacement ignoré hors périmètre ou au sol. */
+    /** descend en vol si le périmètre le permet */
     public void descendre(int distance) {
         deplacerZ(-distance);
     }
 
-    /** Le drone reste en vol stationnaire : sa position ne change pas. */
+    /** garde sa position pendant le vol */
     public void volStationnaire() {
-        // Aucun changement de position : le drone fait du surplace.
+        if (!enVol) {
+            throw new IllegalStateException("Le drone doit être en vol pour rester en vol stationnaire");
+        }
+        // position inchangée
     }
 
     private void deplacerZ(int delta) {
@@ -86,11 +97,11 @@ public class Drone {
                 setPosition(cible);
             }
         } catch (ArithmeticException e) {
-            // Une altitude hors des entiers représentables est également hors périmètre.
+            // dépassement de la capacité des entiers
         }
     }
 
-    /** Tourne le drone d'un quart de tour vers la droite sans déplacer sa position. */
+    /** effectue un quart de tour vers la droite sans bouger */
     public void tourner() {
         switch (sens) {
             case NORTH: sens = EDirection.EAST; break;
@@ -101,26 +112,19 @@ public class Drone {
         }
     }
 
-    /** Déplace le drone horizontalement, en conservant son altitude actuelle. */
+    /** déplace le drone sur x et y sans changer z */
     public void deplacerHorizontalement(int deltaX, int deltaY) {
-        if (!enVol) {
-            throw new IllegalStateException("Le drone doit être en vol pour se déplacer horizontalement");
-        }
-        final Position3D destination;
-        try {
-            destination = new Position3D(Math.addExact(position.getX(), deltaX),
-                    Math.addExact(position.getY(), deltaY), position.getZ());
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Le déplacement dépasse les coordonnées représentables", e);
-        }
-        if (!perimetre.contient(destination)) {
-            throw new IllegalArgumentException("Le déplacement sort du périmètre autorisé");
-        }
-        setPosition(destination);
+        strategieDeplacement.deplacerHorizontalement(this, deltaX, deltaY);
+    }
+
+    /** déplace le drone sur x et y sans changer z */
+    public void deplacerDiagonalement(int deltaX, int deltaY) {
+        strategieDeplacement.deplacerDiagonalement(this, deltaX, deltaY);
     }
 
     public Position3D getPositionInitiale() { return positionInitiale; }
     public Perimetre getPerimetre() { return perimetre; }
+    public StrategieDeplacementDrone getStrategieDeplacement() { return strategieDeplacement; }
     public EDirection getSens() { return sens; }
 
     public void setSens(EDirection sens) {

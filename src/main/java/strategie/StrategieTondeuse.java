@@ -27,13 +27,13 @@ public class StrategieTondeuse implements StrategieDeplacement {
         }
     }
 
-    /** Point d'extension permettant à une stratégie de changer la distance. */
+    /** distance parcourue pour avancer */
     protected int nombreCasesParAvance() {
         return 1;
     }
 
     private void tourner(IRobot robot, int sensRotation) {
-        // Ordre horaire : N, E, S, W.
+        // ordre horaire nord est sud ouest
         EDirection[] directions = {EDirection.NORTH, EDirection.EAST,
                 EDirection.SOUTH, EDirection.WEST};
         int index = -1;
@@ -63,7 +63,7 @@ public class StrategieTondeuse implements StrategieDeplacement {
             default: throw new IllegalArgumentException("Orientation inconnue");
         }
         try {
-            // Si la destination est hors grille, la position reste inchangée.
+            // destination hors grille position inchangée
             robot.setCaseFinale(robot.getGrille().getCase(x, y));
         } catch (IndexOutOfBoundsException e) {
             throw new DeplacementException("Déplacement Impossible !");

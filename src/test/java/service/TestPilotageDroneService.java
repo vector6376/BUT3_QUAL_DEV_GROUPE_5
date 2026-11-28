@@ -40,6 +40,17 @@ public class TestPilotageDroneService {
     }
 
     @Test
+    public void testAllerACibleAuSolEffectueLesDeplacementsHorizontauxAvantLaDescente()
+            throws DeplacementInvalideException {
+        drone.decoller();
+
+        pilote.allerA(3, 2, 0);
+
+        assertEquals(new Position3D(3, 2, 0), drone.getPosition());
+        assertFalse(drone.isEnVol());
+    }
+
+    @Test
     public void testCalculerTrajetEtapes() {
         Position3D depart = new Position3D(0, 0, 1);
         Position3D cible = new Position3D(2, 3, 2);

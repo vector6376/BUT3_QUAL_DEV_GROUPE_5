@@ -6,7 +6,7 @@ import exceptions.DeplacementException;
 import interfaces.IRobot;
 import modele.Case;
 
-/** L'aspirateur avance jusqu'à la case précédant un obstacle ou le bord de la grille. */
+/** avance sans heurter les obstacles ni le bord de la grille */
 public class DeplacementAspirateur implements StrategieDeplacement {
     private final StrategieTondeuse rotations = new StrategieTondeuse();
 

@@ -12,6 +12,9 @@ public class Perimetre {
         if (minX > maxX || minY > maxY || minZ > maxZ) {
             throw new IllegalArgumentException("Chaque borne minimale doit être inférieure ou égale à la borne maximale");
         }
+        if (minZ < 0) {
+            throw new IllegalArgumentException("L'altitude minimale ne peut pas être négative");
+        }
         this.minX = minX;
         this.maxX = maxX;
         this.minY = minY;
