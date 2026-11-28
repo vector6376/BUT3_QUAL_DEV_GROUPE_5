@@ -1,6 +1,6 @@
 package strategie;
 
-/** Une commande A fait progresser de deux cases ; rotations identiques. */
+/** avance de deux cases avec la commande a */
 public class DeplacementRapide extends StrategieTondeuse {
     @Override
     protected int nombreCasesParAvance() {

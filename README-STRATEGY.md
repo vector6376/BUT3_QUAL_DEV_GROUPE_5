@@ -9,6 +9,8 @@
 - `DeplacementRapide` donne `A` = avancer de deux cases. Les rotations sont inchangées.
 - `Tondeuse` porte le **paramètre** `EModeDeplacement` (`STANDARD` ou `RAPIDE`). Le constructeur historique conserve STANDARD par défaut. `setModeDeplacement(...)` permet un changement pendant l'exécution.
 - `Aspirateur` possède une stratégie dédiée : la commande `A` le fait avancer jusqu'à la case précédant un obstacle ou le bord de la grille. Les rotations restent de 90°.
+- `Drone` délègue ses déplacements horizontaux et diagonaux à `StrategieDeplacementDrone`; le pilotage par coordonnées utilise aussi ces opérations étape par étape.
+- `Perimetre` refuse les altitudes minimales négatives et le vol stationnaire est réservé à un drone en vol.
 - `Grille.ajouterObstacle(x, y)` marque une case comme obstacle ; `estObstacle(x, y)` permet de le vérifier.
 - `Grille.getCase` vérifie explicitement les limites de la grille, y compris les coordonnées négatives.
 
@@ -25,6 +27,8 @@ RobotManager ----> IRobot <---- Tondeuse
 Le gestionnaire délègue au contrat commun `IRobot`. L'aspirateur a sa stratégie dédiée ; le comportement de la tondeuse reste inchangé.
 
 Le gestionnaire ignore la logique de mouvement : il délègue à l'objet `StrategieDeplacement` fourni par le robot.
+
+Le pilotage du drone délègue les déplacements X/Y à `StrategieDeplacementDrone` et utilise les opérations d'altitude du drone pour monter ou descendre.
 
 ## Exécuter
 
@@ -70,3 +74,16 @@ Relevé fait le 24/11/2026 sur la branche `Anass` après fusion de `main`, avec 
 - Rotations identiques, quel que soit le mode.
 - Sortie de grille : exception et position conservée, y compris côté négatif.
 - Validation d'un mode `null`.
+
+## Bilan comparatif avant/après (T21)
+
+Comparaison du relevé T1 du 24/11/2026 et de la mesure finale du 28/11/2026, réalisée avec `mvn clean verify`.
+
+| Mesure | Avant | Après | Évolution |
+|---|---:|---:|---:|
+| Tests réussis | 15/15 | 57/57 | +42 tests |
+| Instructions couvertes | 64,0 % (639/998) | 74,2 % (1 346/1 815) | +10,2 points |
+| Branches couvertes | 58,4 % (45/77) | 72,9 % (140/192) | +14,5 points |
+| Lignes couvertes | 67,3 % (150/223) | 76,6 % (318/415) | +9,3 points |
+
+Le rapport JaCoCo complet est généré dans `target/site/jacoco/index.html` et téléversé comme artefact par le workflow GitHub Actions.

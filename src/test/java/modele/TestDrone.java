@@ -23,6 +23,11 @@ public class TestDrone {
         new Perimetre(5, 0, 0, 10, 0, 5);
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void perimetreRefuseUneAltitudeMinimaleNegative() {
+        new Perimetre(0, 10, 0, 10, -1, 5);
+    }
+
     @Test
     public void decollageFaitMonterLeDroneEtLeMetEnVol() {
         Drone drone = nouveauDroneAuSol();

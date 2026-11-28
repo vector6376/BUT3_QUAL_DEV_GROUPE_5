@@ -5,7 +5,7 @@ import modele.Case;
 import modele.Grille2D;
 import strategie.StrategieDeplacement;
 
-/** Interface permettant de piloter le robot sans connaître son type concret. */
+/** contrat commun des robots pilotables */
 public interface IRobot {
     EDirection getSens();
     void setSens(EDirection sens);

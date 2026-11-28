@@ -7,4 +7,8 @@ public class DeplacementInvalideException extends Exception {
     public DeplacementInvalideException(String message) {
         super(message);
     }
+
+    public DeplacementInvalideException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

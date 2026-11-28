@@ -6,7 +6,7 @@ import org.junit.Test;
 import static enumerations.EDirection.NORTH;
 import static org.junit.Assert.*;
 
-/** Tests de la montée/descente (T18) et du vol stationnaire (T6) du drone. */
+/** tests de montée de descente et de vol stationnaire */
 public class TestDroneAltitude {
 
     private Perimetre perimetre;
@@ -62,11 +62,9 @@ public class TestDroneAltitude {
         assertEquals(NORTH, drone.getSens());
     }
 
-    @Test
-    public void volStationnaireAuSolNeChangeRien() {
+    @Test(expected = IllegalStateException.class)
+    public void volStationnaireAuSolEstRefuse() {
         Drone drone = new Drone(new Position3D(2, 2, 0), perimetre, NORTH);
         drone.volStationnaire();
-        assertEquals(new Position3D(2, 2, 0), drone.getPosition());
-        assertFalse(drone.isEnVol());
     }
 }
