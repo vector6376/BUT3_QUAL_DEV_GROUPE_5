@@ -38,6 +38,75 @@ public class Drone {
         this.enVol = position.getZ() > 0;
     }
 
+    /** Fait monter le drone d'une unité, s'il est au sol et que la zone l'autorise. */
+    public void decoller() {
+        if (enVol) {
+            throw new IllegalStateException("Le drone est déjà en vol");
+        }
+
+        Position3D positionDecollage = new Position3D(
+                position.getX(), position.getY(), position.getZ() + 1);
+        if (!perimetre.contient(positionDecollage)) {
+            throw new IllegalStateException("Le drone ne peut pas décoller dans ce périmètre");
+        }
+        setPosition(positionDecollage);
+    }
+
+    /** Ramène le drone au sol à ses coordonnées X et Y actuelles. */
+    public void atterrir() {
+        if (!enVol) {
+            throw new IllegalStateException("Le drone est déjà au sol");
+        }
+
+        Position3D positionAtterrissage = new Position3D(position.getX(), position.getY(), 0);
+        if (!perimetre.contient(positionAtterrissage)) {
+            throw new IllegalStateException("Le drone ne peut pas atterrir dans ce périmètre");
+        }
+        setPosition(positionAtterrissage);
+    }
+
+    /** Tourne le drone d'un quart de tour vers la droite sans déplacer sa position. */
+    public void tourner() {
+        switch (sens) {
+            case NORTH:
+                sens = EDirection.EAST;
+                break;
+            case EAST:
+                sens = EDirection.SOUTH;
+                break;
+            case SOUTH:
+                sens = EDirection.WEST;
+                break;
+            case WEST:
+                sens = EDirection.NORTH;
+                break;
+            default:
+                throw new IllegalStateException("Orientation du drone inconnue");
+        }
+    }
+
+    /** Déplace le drone horizontalement, en conservant son altitude actuelle. */
+    public void deplacerHorizontalement(int deltaX, int deltaY) {
+        if (!enVol) {
+            throw new IllegalStateException("Le drone doit être en vol pour se déplacer horizontalement");
+        }
+
+        final Position3D destination;
+        try {
+            destination = new Position3D(
+                    Math.addExact(position.getX(), deltaX),
+                    Math.addExact(position.getY(), deltaY),
+                    position.getZ());
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Le déplacement dépasse les coordonnées représentables", e);
+        }
+
+        if (!perimetre.contient(destination)) {
+            throw new IllegalArgumentException("Le déplacement sort du périmètre autorisé");
+        }
+        setPosition(destination);
+    }
+
     public Position3D getPositionInitiale() {
         return positionInitiale;
     }
