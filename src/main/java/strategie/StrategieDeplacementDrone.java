@@ -3,23 +3,23 @@ package strategie;
 import modele.Drone;
 import modele.Position3D;
 
-/** déplacements horizontaux du drone */
+/** stratégies de déplacement du drone */
 public class StrategieDeplacementDrone {
 
     /** déplace le drone sur x et y sans changer z */
     public void deplacerHorizontalement(Drone drone, int deltaX, int deltaY) {
-        deplacer(drone, deltaX, deltaY);
+        deplacer(drone, deltaX, deltaY, 0);
     }
 
-    /** déplace le drone sur x et y en même temps */
-    public void deplacerDiagonalement(Drone drone, int deltaX, int deltaY) {
-        if (deltaX == 0 || deltaY == 0) {
-            throw new IllegalArgumentException("Un déplacement diagonal doit modifier X et Y");
+    /** déplace le drone sur x y et z en même temps */
+    public void deplacerDiagonalement(Drone drone, int deltaX, int deltaY, int deltaZ) {
+        if (deltaX == 0 || deltaY == 0 || deltaZ == 0) {
+            throw new IllegalArgumentException("Un déplacement diagonal doit modifier x y et z");
         }
-        deplacer(drone, deltaX, deltaY);
+        deplacer(drone, deltaX, deltaY, deltaZ);
     }
 
-    private void deplacer(Drone drone, int deltaX, int deltaY) {
+    private void deplacer(Drone drone, int deltaX, int deltaY, int deltaZ) {
         if (drone == null) {
             throw new IllegalArgumentException("Un drone est obligatoire");
         }
@@ -31,7 +31,7 @@ public class StrategieDeplacementDrone {
         final Position3D destination;
         try {
             destination = new Position3D(Math.addExact(position.getX(), deltaX),
-                    Math.addExact(position.getY(), deltaY), position.getZ());
+                    Math.addExact(position.getY(), deltaY), Math.addExact(position.getZ(), deltaZ));
         } catch (ArithmeticException e) {
             throw new IllegalArgumentException("Le déplacement dépasse les coordonnées représentables", e);
         }

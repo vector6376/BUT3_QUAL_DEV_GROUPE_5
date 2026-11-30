@@ -58,10 +58,9 @@ public class TestPilotageDroneService {
         List<Position3D> etapes = pilote.calculerTrajet(depart, cible);
 
         assertFalse(etapes.isEmpty());
-        assertEquals(new Position3D(0, 0, 2), etapes.get(0));
-        assertEquals(new Position3D(1, 1, 2), etapes.get(1));
-        assertEquals(new Position3D(2, 2, 2), etapes.get(2));
-        assertEquals(new Position3D(2, 3, 2), etapes.get(3));
+        assertEquals(new Position3D(1, 1, 2), etapes.get(0));
+        assertEquals(new Position3D(2, 2, 2), etapes.get(1));
+        assertEquals(new Position3D(2, 3, 2), etapes.get(2));
     }
 
     @Test

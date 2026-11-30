@@ -25,21 +25,21 @@ public class TestStrategieDeplacementDrone {
     }
 
     @Test
-    public void deplacementDiagonalModifieLesDeuxAxesEtConserveAltitude() {
+    public void deplacementDiagonalModifieLesTroisAxes() {
         Drone drone = droneEnVol(2, 3, 2);
 
-        drone.deplacerDiagonalement(1, 1);
+        drone.deplacerDiagonalement(1, 1, 1);
 
-        assertEquals(new Position3D(3, 4, 2), drone.getPosition());
+        assertEquals(new Position3D(3, 4, 3), drone.getPosition());
     }
 
     @Test
     public void deplacementDiagonalAccepteLesDeuxSens() {
         Drone drone = droneEnVol(5, 5, 1);
 
-        drone.deplacerDiagonalement(-2, 2);
+        drone.deplacerDiagonalement(-2, 2, -1);
 
-        assertEquals(new Position3D(3, 7, 1), drone.getPosition());
+        assertEquals(new Position3D(3, 7, 0), drone.getPosition());
     }
 
     @Test
@@ -63,8 +63,21 @@ public class TestStrategieDeplacementDrone {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void deplacementDiagonalSansDeuxAxesEstRefuse() {
-        droneEnVol(2, 3, 1).deplacerDiagonalement(1, 0);
+    public void deplacementDiagonalSansChangementDAltitudeEstRefuse() {
+        droneEnVol(2, 3, 1).deplacerDiagonalement(1, 1, 0);
+    }
+
+    @Test
+    public void deplacementDiagonalHorsLimiteEnZEstRefuseSansBouger() {
+        Drone drone = droneEnVol(5, 5, 5);
+        Position3D avant = drone.getPosition();
+
+        try {
+            drone.deplacerDiagonalement(1, 1, 1);
+            fail("Une sortie du périmètre en altitude doit être refusée");
+        } catch (IllegalArgumentException attendue) {
+            assertEquals(avant, drone.getPosition());
+        }
     }
 
     @Test

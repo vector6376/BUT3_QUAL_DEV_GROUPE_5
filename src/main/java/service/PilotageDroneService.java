@@ -38,9 +38,13 @@ public class PilotageDroneService {
         int y = depart.getY();
         int z = depart.getZ();
 
-        while (z < cible.getZ()) {
-            z += Integer.compare(cible.getZ(), z);
-            etapes.add(new Position3D(x, y, z));
+        if (cible.getZ() > 0) {
+            while (x != cible.getX() && y != cible.getY() && z != cible.getZ()) {
+                x += Integer.compare(cible.getX(), x);
+                y += Integer.compare(cible.getY(), y);
+                z += Integer.compare(cible.getZ(), z);
+                etapes.add(new Position3D(x, y, z));
+            }
         }
 
         while (x != cible.getX() && y != cible.getY()) {
@@ -59,7 +63,7 @@ public class PilotageDroneService {
             etapes.add(new Position3D(x, y, z));
         }
 
-        while (z > cible.getZ()) {
+        while (z != cible.getZ()) {
             z += Integer.compare(cible.getZ(), z);
             etapes.add(new Position3D(x, y, z));
         }
@@ -78,12 +82,12 @@ public class PilotageDroneService {
                 int deltaY = Math.subtractExact(etape.getY(), position.getY());
                 int deltaZ = Math.subtractExact(etape.getZ(), position.getZ());
 
-                if (deltaZ > 0) {
+                if (deltaX != 0 && deltaY != 0 && deltaZ != 0) {
+                    drone.deplacerDiagonalement(deltaX, deltaY, deltaZ);
+                } else if (deltaZ > 0) {
                     drone.monter(deltaZ);
                 } else if (deltaZ < 0) {
                     drone.descendre(Math.negateExact(deltaZ));
-                } else if (deltaX != 0 && deltaY != 0) {
-                    drone.deplacerDiagonalement(deltaX, deltaY);
                 } else {
                     drone.deplacerHorizontalement(deltaX, deltaY);
                 }
