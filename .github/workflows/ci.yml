@@ -33,4 +33,4 @@ jobs:
       - name: Build and analyze
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar "-Dsonar.projectKey=2696f942ccb9b69ef986825102bc5f0c98bdc00f" "-Dsonar.organization=vector6376" "-Dsonar.host.url=https://sonarcloud.io"
+        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar "-Dsonar.projectKey=vector6376_BUT3_QUAL_DEV_GROUPE_5" "-Dsonar.organization=vector6376" "-Dsonar.host.url=https://sonarcloud.io"
