@@ -17,9 +17,10 @@ public class Drone {
     }
 
     public Drone(Position3D positionInitiale, Perimetre perimetre, EDirection sens,
-                 StrategieDeplacementDrone strategieDeplacement) {
+            StrategieDeplacementDrone strategieDeplacement) {
         if (positionInitiale == null || perimetre == null || sens == null || strategieDeplacement == null) {
-            throw new IllegalArgumentException("La position, le périmètre, l'orientation et la stratégie sont obligatoires");
+            throw new IllegalArgumentException(
+                    "La position, le périmètre, l'orientation et la stratégie sont obligatoires");
         }
         if (!perimetre.contient(positionInitiale)) {
             throw new IllegalArgumentException("La position initiale doit être dans le périmètre autorisé");
@@ -104,11 +105,20 @@ public class Drone {
     /** effectue un quart de tour vers la droite sans bouger */
     public void tourner() {
         switch (sens) {
-            case NORTH: sens = EDirection.EAST; break;
-            case EAST: sens = EDirection.SOUTH; break;
-            case SOUTH: sens = EDirection.WEST; break;
-            case WEST: sens = EDirection.NORTH; break;
-            default: throw new IllegalStateException("Orientation du drone inconnue");
+            case NORTH:
+                sens = EDirection.EAST;
+                break;
+            case EAST:
+                sens = EDirection.SOUTH;
+                break;
+            case SOUTH:
+                sens = EDirection.WEST;
+                break;
+            case WEST:
+                sens = EDirection.NORTH;
+                break;
+            default:
+                throw new IllegalStateException("Orientation du drone inconnue");
         }
     }
 
@@ -117,15 +127,26 @@ public class Drone {
         strategieDeplacement.deplacerHorizontalement(this, deltaX, deltaY);
     }
 
-    /** déplace le drone sur x et y sans changer z */
-    public void deplacerDiagonalement(int deltaX, int deltaY) {
-        strategieDeplacement.deplacerDiagonalement(this, deltaX, deltaY);
+    /** déplace le drone sur x y et z en même temps */
+    public void deplacerDiagonalement(int deltaX, int deltaY, int deltaZ) {
+        strategieDeplacement.deplacerDiagonalement(this, deltaX, deltaY, deltaZ);
     }
 
-    public Position3D getPositionInitiale() { return positionInitiale; }
-    public Perimetre getPerimetre() { return perimetre; }
-    public StrategieDeplacementDrone getStrategieDeplacement() { return strategieDeplacement; }
-    public EDirection getSens() { return sens; }
+    public Position3D getPositionInitiale() {
+        return positionInitiale;
+    }
+
+    public Perimetre getPerimetre() {
+        return perimetre;
+    }
+
+    public StrategieDeplacementDrone getStrategieDeplacement() {
+        return strategieDeplacement;
+    }
+
+    public EDirection getSens() {
+        return sens;
+    }
 
     public void setSens(EDirection sens) {
         if (sens == null) {
@@ -134,5 +155,7 @@ public class Drone {
         this.sens = sens;
     }
 
-    public boolean isEnVol() { return enVol; }
+    public boolean isEnVol() {
+        return enVol;
+    }
 }
