@@ -5,14 +5,14 @@ import interfaces.IRobot;
 import strategie.DeplacementAspirateur;
 import strategie.StrategieDeplacement;
 
-/** aspirateur qui avance sans heurter les obstacles */
+/** Aspirateur qui avance sans heurter les obstacles */
 public class Aspirateur implements IRobot {
     private final Grille2D grille;
     private Case caseFinale;
     private EDirection sens;
     private final StrategieDeplacement strategieDeplacement;
 
-    /** crée un aspirateur avec sa stratégie dédiée */
+    /** Crée un aspirateur avec sa stratégie dédiée */
     public Aspirateur(int lignes, int colonnes, int posX, int posY, EDirection sens) {
         this.grille = new Grille2D(lignes, colonnes);
         this.caseFinale = grille.getCase(posX, posY);

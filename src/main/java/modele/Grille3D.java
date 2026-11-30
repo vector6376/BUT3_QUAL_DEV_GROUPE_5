@@ -3,7 +3,7 @@ package modele;
 import java.util.ArrayList;
 import java.util.List;
 
-/** grille composée de couches pour chaque altitude */
+/** Grille composée de couches pour chaque altitude */
 public class Grille3D extends Grille2D {
 
 	private final List<Grille2D> couches;
@@ -29,12 +29,12 @@ public class Grille3D extends Grille2D {
 		return getCouche(z).getCase(x, y);
 	}
 
-	/** ajoute un obstacle à la position indiquée */
+	/** Ajoute un obstacle à la position indiquée */
 	public void ajouterObstacle(int x, int y, int z) {
 		getCouche(z).ajouterObstacle(x, y);
 	}
 
-	/** indique si la position contient un obstacle */
+	/** Indique si la position contient un obstacle */
 	public boolean estObstacle(int x, int y, int z) {
 		return getCouche(z).estObstacle(x, y);
 	}

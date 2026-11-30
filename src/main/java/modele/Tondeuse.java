@@ -7,7 +7,7 @@ import strategie.DeplacementRapide;
 import strategie.StrategieTondeuse;
 import strategie.StrategieDeplacement;
 
-/** le mode choisit la stratégie de la tondeuse */
+/** Mode choisit la stratégie de la tondeuse */
 public class Tondeuse implements IRobot {
     private Grille2D pelouse;
     private final Case caseDepart;
@@ -16,7 +16,7 @@ public class Tondeuse implements IRobot {
     private EModeDeplacement modeDeplacement;
     private StrategieDeplacement strategieDeplacement;
 
-    /** constructeur historique en mode standard */
+    /** Constructeur historique en mode standard */
     public Tondeuse(int lignes, int colonnes, int posX, int posY, EDirection sens) {
         this(lignes, colonnes, posX, posY, sens, EModeDeplacement.STANDARD);
     }
@@ -34,7 +34,7 @@ public class Tondeuse implements IRobot {
         return modeDeplacement;
     }
 
-    /** change la stratégie de déplacement */
+    /** Change la stratégie de déplacement */
     public void setModeDeplacement(EModeDeplacement modeDeplacement) {
         if (modeDeplacement == null) {
             throw new IllegalArgumentException("Le mode de déplacement ne peut pas être null");

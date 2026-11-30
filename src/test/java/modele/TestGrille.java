@@ -10,7 +10,7 @@ public class TestGrille {
 
     @Before
     public void setUp() {
-        // les coordonnées vont de 0 à 5 soit 36 cases
+        // Les coordonnées vont de 0 à 5, soit 36 cases
         this.grille = new Grille2D(5,5);
     }
 

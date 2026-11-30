@@ -11,7 +11,7 @@ public class Grille2D {
 		return cases.size();
 	}
 
-	/** renvoie la case aux coordonnées demandées */
+	/** Renvoie la case aux coordonnées demandées */
 	public Case getCase(int x, int y) {
 		int maxX = cases.get(cases.size() - 1).getX();
         int maxY = cases.get(cases.size() - 1).getY();
@@ -21,12 +21,12 @@ public class Grille2D {
         return this.cases.get(x * (maxY + 1) + y);
 	}
 
-	/** marque la case comme obstacle */
+	/** Marque la case comme obstacle */
 	public void ajouterObstacle(int x, int y) {
 		getCase(x, y).setObstacle(true);
 	}
 
-	/** indique si la case contient un obstacle */
+	/** Indique si la case contient un obstacle */
 	public boolean estObstacle(int x, int y) {
 		return getCase(x, y).isObstacle();
 	}

@@ -3,7 +3,7 @@ package modele;
 import enumerations.EDirection;
 import strategie.StrategieDeplacementDrone;
 
-/** drone limité à un périmètre 3d */
+/** Drone limité à un périmètre 3d */
 public class Drone {
     private Position3D position;
     private final Position3D positionInitiale;
@@ -37,7 +37,7 @@ public class Drone {
         return position;
     }
 
-    /** change la position si elle reste dans le périmètre */
+    /** Change la position si elle reste dans le périmètre */
     public void setPosition(Position3D position) {
         if (position == null || !perimetre.contient(position)) {
             throw new IllegalArgumentException("La position doit être dans le périmètre autorisé");
@@ -46,7 +46,7 @@ public class Drone {
         this.enVol = position.getZ() > 0;
     }
 
-    /** décolle en montant une unité si le périmètre le permet */
+    /** Décolle en montant une unité si le périmètre le permet */
     public void decoller() {
         if (enVol) {
             throw new IllegalStateException("Le drone est déjà en vol");
@@ -58,7 +58,7 @@ public class Drone {
         setPosition(positionDecollage);
     }
 
-    /** atterrit sans changer les coordonnées x et y */
+    /** Atterrit sans changer les coordonnées x, y */
     public void atterrir() {
         if (!enVol) {
             throw new IllegalStateException("Le drone est déjà au sol");
@@ -70,22 +70,22 @@ public class Drone {
         setPosition(positionAtterrissage);
     }
 
-    /** monte en vol si le périmètre le permet */
+    /** Monte en vol si le périmètre le permet */
     public void monter(int distance) {
         deplacerZ(distance);
     }
 
-    /** descend en vol si le périmètre le permet */
+    /** Descend en vol si le périmètre le permet */
     public void descendre(int distance) {
         deplacerZ(-distance);
     }
 
-    /** garde sa position pendant le vol */
+    /** Garde sa position pendant le vol */
     public void volStationnaire() {
         if (!enVol) {
             throw new IllegalStateException("Le drone doit être en vol pour rester en vol stationnaire");
         }
-        // position inchangée
+        // Position inchangée
     }
 
     private void deplacerZ(int delta) {
@@ -98,11 +98,11 @@ public class Drone {
                 setPosition(cible);
             }
         } catch (ArithmeticException e) {
-            // dépassement de la capacité des entiers
+            // Dépassement de la capacité des entiers
         }
     }
 
-    /** effectue un quart de tour vers la droite sans bouger */
+    /** Effectue un quart de tour vers la droite sans bouger */
     public void tourner() {
         switch (sens) {
             case NORTH:
@@ -122,12 +122,12 @@ public class Drone {
         }
     }
 
-    /** déplace le drone sur x et y sans changer z */
+    /** Déplace le drone sur x et y sans changer z */
     public void deplacerHorizontalement(int deltaX, int deltaY) {
         strategieDeplacement.deplacerHorizontalement(this, deltaX, deltaY);
     }
 
-    /** déplace le drone sur x y et z en même temps */
+    /** Déplace le drone sur x y et z en même temps */
     public void deplacerDiagonalement(int deltaX, int deltaY, int deltaZ) {
         strategieDeplacement.deplacerDiagonalement(this, deltaX, deltaY, deltaZ);
     }

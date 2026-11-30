@@ -4,7 +4,7 @@ import enumerations.EDeplacement;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
-/** délègue les déplacements à la stratégie du robot */
+/** Délègue les déplacements à la stratégie du robot */
 public class RobotManager {
     private final IRobot robot;
 

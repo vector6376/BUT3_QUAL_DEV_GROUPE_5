@@ -6,7 +6,7 @@ import org.junit.Test;
 import static enumerations.EDirection.NORTH;
 import static org.junit.Assert.*;
 
-/** tests de montée de descente et de vol stationnaire */
+/** Tests de montée de descente et de vol stationnaire */
 public class TestDroneAltitude {
 
     private Perimetre perimetre;

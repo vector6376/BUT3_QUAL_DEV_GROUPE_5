@@ -5,7 +5,7 @@ import modele.Case;
 import modele.Grille2D;
 import strategie.StrategieDeplacement;
 
-/** contrat commun des robots pilotables */
+/** Contrat commun des robots pilotables */
 public interface IRobot {
     EDirection getSens();
     void setSens(EDirection sens);
