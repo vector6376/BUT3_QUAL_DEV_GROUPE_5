@@ -25,8 +25,8 @@ bin/
 /nbdist/
 /.nb-gradle/
 
-### VS Code ###
+### Visual Studio Code ###
 .vscode/
 
-### Mac OS ###
+### macOS ###
 .DS_Store
