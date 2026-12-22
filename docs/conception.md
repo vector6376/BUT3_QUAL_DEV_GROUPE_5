@@ -4,122 +4,164 @@ Ce document couvre la tâche T2 du Sprint 2 (US14). Il complète [architecture.m
 
 Les diagrammes sont écrits en [Mermaid](https://mermaid.js.org/) : GitHub les affiche directement, et ils restent modifiables comme du texte, dans le même commit que le code.
 
-Légende : les classes marquées `<<Sprint 2>>` sont à créer pendant ce sprint ; les autres existent déjà depuis le Sprint 1.
+Les mêmes diagrammes existent en images, pour les voir en grand ou les insérer dans un rapport : [uml/diagramme-classes.png](uml/diagramme-classes.png) et [uml/diagramme-sequence.png](uml/diagramme-sequence.png). Ces images sont générées à partir des blocs Mermaid ci-dessous : si un diagramme change, il faut les régénérer.
 
-## 1. Diagramme de classes
+Légende : les classes marquées « Sprint 2 » sont à créer pendant ce sprint ; les autres existent déjà depuis le Sprint 1.
 
-### 1.1 Vue d'ensemble de la chaîne
+## 1. Diagramme de classes général
+
+Le diagramme montre tout le système. Les classes sont regroupées par étape de la chaîne (lecture, interprétation, création, exécution), puis par famille de robots. Seules les méthodes utiles à la compréhension sont affichées.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
-    direction LR
+    direction TB
 
     class Application {
         <<Sprint 2>>
-        +main(String[] args)$
-    }
-    class LecteurFichier {
-        <<Sprint 2>>
-        +lireLignes(Path chemin) List~String~
-    }
-    class InterpreteurFichier {
-        <<Sprint 2>>
-        +interpreter(List~String~ lignes) List~ProgrammeRobot~
-    }
-    class ParseurEnTete {
-        <<Sprint 2>>
-    }
-    class ParseurInstructions {
-        <<Sprint 2>>
-    }
-    class ProgrammeRobot {
-        <<Sprint 2>>
-        +getType() String
-        +getParametres() List~String~
-        +getInstructions() List~Instruction~
-    }
-    class RobotFactory {
-        <<Sprint 2>>
-        +creer(ProgrammeRobot programme) Object
-    }
-    class ExecuteurInstructions~R~ {
-        <<Sprint 2>>
-        -R robot
-        +executer(List~Instruction~ instructions)
-    }
-    class Instruction~R~ {
-        <<interface>>
-        +executer(R robot)
+        +main(args)$
     }
 
-    Application ..> LecteurFichier : 1. lit
-    Application ..> InterpreteurFichier : 2. interprète
-    Application ..> RobotFactory : 3. crée
-    Application ..> ExecuteurInstructions : 4. exécute
+    namespace Lecture {
+        class LecteurFichier {
+            <<Sprint 2>>
+            +lireLignes(chemin) List~String~
+        }
+    }
+
+    namespace Interpretation {
+        class InterpreteurFichier {
+            <<Sprint 2>>
+            +interpreter(lignes) List~ProgrammeRobot~
+        }
+        class ParseurEnTete {
+            <<Sprint 2>>
+        }
+        class ParseurInstructions {
+            <<Sprint 2>>
+        }
+        class ProgrammeRobot {
+            <<Sprint 2>>
+            +type
+            +parametres
+            +instructions
+        }
+    }
+
+    namespace Creation {
+        class RobotFactory {
+            <<Sprint 2>>
+            +creer(programme) robot
+        }
+    }
+
+    namespace Execution {
+        class ExecuteurInstructions~R~ {
+            <<Sprint 2>>
+            +executer(instructions)
+        }
+        class Instruction~R~ {
+            <<interface>>
+            +executer(R robot)
+        }
+        class InstructionDeplacementSol {
+            <<Sprint 2>>
+            -commande : A, G ou D
+        }
+        class InstructionDrone {
+            <<Sprint 2>>
+            +decoller()$
+            +monter(n)$
+            +allerA(x, y, z)$
+        }
+    }
+
+    namespace RobotsAuSol {
+        class IRobot {
+            <<interface>>
+            +getStrategieDeplacement()
+        }
+        class Tondeuse {
+            +setModeDeplacement(mode)
+        }
+        class Aspirateur
+        class StrategieDeplacement {
+            <<interface>>
+            +deplacer(robot, commande)
+        }
+        class StrategieTondeuse
+        class DeplacementRapide
+        class DeplacementAspirateur
+    }
+
+    namespace RobotVolant {
+        class Drone {
+            +decoller()
+            +atterrir()
+            +monter(n)
+            +descendre(n)
+            +tourner()
+            +volStationnaire()
+        }
+        class StrategieDeplacementDrone {
+            +deplacerHorizontalement(drone, dx, dy)
+            +deplacerDiagonalement(drone, dx, dy, dz)
+        }
+        class Perimetre {
+            +contient(position) boolean
+        }
+        class PilotageDroneService {
+            +allerA(x, y, z)
+            +retourPointDeDepart()
+        }
+    }
+
+    Application ..> LecteurFichier : 1. lire
+    Application ..> InterpreteurFichier : 2. interpréter
+    Application ..> RobotFactory : 3. créer
+    Application ..> ExecuteurInstructions : 4. exécuter
+
     InterpreteurFichier --> ParseurEnTete
     InterpreteurFichier --> ParseurInstructions
     InterpreteurFichier ..> ProgrammeRobot : produit
     ParseurInstructions ..> Instruction : crée
-    ProgrammeRobot o-- "*" Instruction
-    RobotFactory ..> ProgrammeRobot : lit
-    ExecuteurInstructions ..> Instruction : invoque
-```
+    ProgrammeRobot o-- Instruction
+    RobotFactory ..> Tondeuse : crée
+    RobotFactory ..> Drone : crée
 
-Les dépendances vont toutes dans le même sens. `Application` connaît les quatre étapes, mais aucune étape ne connaît la suivante. L'exécuteur ne dépend que de l'interface `Instruction`.
-
-### 1.2 Pattern Command : instructions et exécution
-
-```mermaid
-classDiagram
-    direction TB
-
-    class Instruction~R~ {
-        <<interface>>
-        +executer(R robot)
-    }
-    class InstructionDeplacementSol {
-        <<Sprint 2>>
-        -EDeplacement commande
-        +executer(IRobot robot)
-    }
-    class InstructionDrone {
-        <<Sprint 2>>
-        -String libelle
-        +decoller()$ InstructionDrone
-        +atterrir()$ InstructionDrone
-        +monter(int distance)$ InstructionDrone
-        +descendre(int distance)$ InstructionDrone
-        +tourner()$ InstructionDrone
-        +volStationnaire()$ InstructionDrone
-        +deplacerHorizontalement(int dx, int dy)$ InstructionDrone
-        +deplacerDiagonalement(int dx, int dy, int dz)$ InstructionDrone
-        +allerA(int x, int y, int z)$ InstructionDrone
-        +retourPointDeDepart()$ InstructionDrone
-        +executer(Drone drone)
-    }
-    class ExecuteurInstructions~R~ {
-        <<Sprint 2>>
-        -R robot
-        +executer(List~Instruction~ instructions)
-    }
-    class IRobot {
-        <<interface>>
-    }
-    class Drone
-    class PilotageDroneService {
-        +allerA(int x, int y, int z)
-        +retourPointDeDepart()
-    }
-
-    Instruction <|.. InstructionDeplacementSol : R = IRobot
-    Instruction <|.. InstructionDrone : R = Drone
-    ExecuteurInstructions ..> Instruction : invoque
-    InstructionDeplacementSol ..> IRobot : reçoit
-    InstructionDrone ..> Drone : reçoit
+    ExecuteurInstructions --> Instruction : invoque
+    Instruction <|.. InstructionDeplacementSol
+    Instruction <|.. InstructionDrone
+    InstructionDeplacementSol ..> IRobot : pilote
+    InstructionDrone ..> Drone : pilote
     InstructionDrone ..> PilotageDroneService : ALLER, RETOUR
+
+    IRobot <|.. Tondeuse
+    IRobot <|.. Aspirateur
+    IRobot --> StrategieDeplacement : utilise
+    StrategieDeplacement <|.. StrategieTondeuse
+    StrategieDeplacement <|.. DeplacementAspirateur
+    StrategieTondeuse <|-- DeplacementRapide
+
+    Drone --> StrategieDeplacementDrone : délègue
+    Drone --> Perimetre : respecte
+    PilotageDroneService --> Drone : pilote
 ```
 
-Les rôles du pattern :
+**Comment le lire**, de haut en bas :
+
+1. `Application` enchaîne les quatre étapes : lire le fichier, l'interpréter en `ProgrammeRobot`, créer le robot avec `RobotFactory`, puis exécuter ses instructions.
+2. **Pattern Command** (paquet `Execution`) : `ExecuteurInstructions` invoque des `Instruction` sans connaître leur détail. Chaque instruction concrète pilote un robot.
+3. **Pattern Strategy** (paquets `RobotsAuSol` et `RobotVolant`) : chaque robot délègue ses mouvements à sa stratégie, qui fait respecter ses limites. La tondeuse choisit `StrategieTondeuse` (une case) ou `DeplacementRapide` (deux cases) selon son mode.
+4. **Pattern Factory** (paquet `Creation`) : `RobotFactory` est le seul endroit qui sait construire chaque type de robot.
+
+`InstructionDrone` possède une méthode de fabrique par instruction : `decoller`, `atterrir`, `monter`, `descendre`, `tourner`, `volStationnaire`, `deplacerHorizontalement`, `deplacerDiagonalement`, `allerA` et `retourPointDeDepart`. Le diagramme n'en montre que trois.
+
+Les rôles du pattern Command :
 
 | Rôle Command | Classe |
 |---|---|
@@ -129,137 +171,44 @@ Les rôles du pattern :
 | Récepteur | le robot : `Tondeuse`, `Aspirateur` (via `IRobot`) ou `Drone` |
 | Client | `ParseurInstructions`, qui crée les commandes à partir du texte |
 
-### 1.3 Modèle et pattern Strategy (existant, réutilisé sans modification)
-
-```mermaid
-classDiagram
-    direction TB
-
-    class IRobot {
-        <<interface>>
-        +getSens() EDirection
-        +setSens(EDirection sens)
-        +getCaseFinale() Case
-        +setCaseFinale(Case caseFinale)
-        +getGrille() Grille2D
-        +getStrategieDeplacement() StrategieDeplacement
-    }
-    class Tondeuse {
-        -EModeDeplacement modeDeplacement
-        +setModeDeplacement(EModeDeplacement mode)
-    }
-    class Aspirateur
-    class StrategieDeplacement {
-        <<interface>>
-        +deplacer(IRobot robot, EDeplacement commande)
-    }
-    class StrategieTondeuse {
-        #nombreCasesParAvance() int
-    }
-    class DeplacementRapide {
-        #nombreCasesParAvance() int
-    }
-    class DeplacementAspirateur
-    class RobotManager {
-        +deplacement(EDeplacement commande)
-    }
-    class Grille2D {
-        +getCase(int x, int y) Case
-        +ajouterObstacle(int x, int y)
-    }
-
-    class Drone {
-        -Position3D position
-        -boolean enVol
-        +decoller()
-        +atterrir()
-        +monter(int distance)
-        +descendre(int distance)
-        +tourner()
-        +volStationnaire()
-        +deplacerHorizontalement(int dx, int dy)
-        +deplacerDiagonalement(int dx, int dy, int dz)
-    }
-    class StrategieDeplacementDrone {
-        +deplacerHorizontalement(Drone drone, int dx, int dy)
-        +deplacerDiagonalement(Drone drone, int dx, int dy, int dz)
-    }
-    class Perimetre {
-        +contient(Position3D position) boolean
-    }
-    class Position3D
-    class PilotageDroneService {
-        +allerA(int x, int y, int z)
-        +calculerTrajet(Position3D depart, Position3D cible) List~Position3D~
-        +retourPointDeDepart()
-    }
-
-    IRobot <|.. Tondeuse
-    IRobot <|.. Aspirateur
-    StrategieDeplacement <|.. StrategieTondeuse
-    StrategieTondeuse <|-- DeplacementRapide
-    StrategieDeplacement <|.. DeplacementAspirateur
-    Tondeuse --> StrategieDeplacement : selon le mode
-    Aspirateur --> DeplacementAspirateur
-    Tondeuse --> Grille2D
-    Aspirateur --> Grille2D
-    RobotManager --> IRobot
-
-    Drone --> StrategieDeplacementDrone
-    Drone --> Perimetre
-    Drone --> Position3D
-    PilotageDroneService --> Drone
-```
-
 ## 2. Diagramme de séquence : exécution d'un fichier
 
-Cas nominal pour une tondeuse, puis cas d'une instruction refusée.
+Exemple d'une tondeuse. Pour chaque instruction, soit le déplacement réussit, soit l'exécution s'arrête avec un message qui indique l'instruction fautive.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Operateur as Opérateur
     participant App as Application
-    participant Lecteur as LecteurFichier
+    participant Lect as LecteurFichier
     participant Interp as InterpreteurFichier
-    participant Factory as RobotFactory
+    participant Fab as RobotFactory
     participant Exec as ExecuteurInstructions
-    participant Instr as InstructionDeplacementSol
-    participant T as Tondeuse
-    participant S as StrategieTondeuse
+    participant Instr as Instruction
+    participant Strat as StrategieTondeuse
 
-    Operateur->>App: lance avec le chemin du fichier
-    App->>Lecteur: lireLignes(chemin)
-    Lecteur-->>App: List<String> lignes
+    App->>Lect: lireLignes(chemin)
+    Lect-->>App: lignes
     App->>Interp: interpreter(lignes)
-    Note over Interp: ParseurEnTete lit type et paramètres<br/>ParseurInstructions crée les Instruction
-    Interp-->>App: List<ProgrammeRobot>
+    Interp-->>App: programmes
+    App->>Fab: creer(programme)
+    Fab-->>App: tondeuse
+    App->>Exec: executer(instructions)
 
-    loop pour chaque programme
-        App->>Factory: creer(programme)
-        Factory-->>App: Tondeuse
-        App->>Exec: new ExecuteurInstructions(tondeuse)
-        App->>Exec: executer(programme.getInstructions())
-        loop pour chaque instruction
-            Exec->>Instr: executer(tondeuse)
-            Instr->>T: getStrategieDeplacement()
-            T-->>Instr: StrategieTondeuse
-            Instr->>S: deplacer(tondeuse, A)
-            S->>T: setCaseFinale(nouvelle case)
+    loop pour chaque instruction
+        Exec->>Instr: executer(tondeuse)
+        Instr->>Strat: deplacer(tondeuse, A)
+        alt déplacement possible
+            Strat-->>Exec: position mise à jour
+        else sortie de grille
+            Strat-->>Exec: DeplacementException
+            Exec-->>App: erreur « Instruction n°k (A) impossible »
         end
-        Exec-->>App: fin normale
-        App-->>Operateur: position finale du robot
     end
 
-    alt instruction refusée (sortie de grille)
-        S-->>Instr: DeplacementException
-        Instr-->>Exec: DeplacementException
-        Exec-->>App: DeplacementException("Instruction n°k (A) impossible : ...")
-        App-->>Operateur: message d'erreur explicite
-    end
+    Exec-->>App: fin
 ```
 
-Les erreurs de lecture (fichier absent, vide) et d'interprétation (structure incorrecte, instruction inconnue) sont levées aux étapes 2 et 4 du diagramme, avant la création du moindre robot : aucun robot n'est déplacé à partir d'un fichier invalide.
+Les erreurs de lecture (fichier absent, vide) et d'interprétation (structure incorrecte, instruction inconnue) arrivent aux étapes 1 à 4, avant la création du moindre robot : aucun robot n'est déplacé à partir d'un fichier invalide.
 
 ## 3. Justification des choix techniques
 
