@@ -54,9 +54,25 @@ Deux workflows compilent donc le projet. `ci.yml` lance aussi l'analyse SonarClo
 
 La lecture du réglage de protection de `main` a renvoyé 404. La liste des rulesets GitHub a renvoyé 403 avec le message indiquant qu'un dépôt privé nécessite GitHub Pro pour cette fonctionnalité.
 
-## Bilan Sprint 1 et reste à faire
+## Bilan Sprint 1
 
-- Vélocité prévue : 44 points, dont 43 engagés.
-- Vélocité réelle déclarée dans le document de sprint : 43 points.
-- User Stories non réalisées ou partielles : aucune déclarée.
-- Reste fonctionnel reporté : 0 point. Les tests de classes héritées, la documentation, l'UML, la CI et l'analyse qualité restent à traiter dans le Sprint 2 ; leur charge doit être estimée dans le backlog.
+### Détermination de la vélocité réelle de l'équipe
+
+- Rappel de la vélocité prévisionnelle : la capacité prévisionnelle du Sprint 1 était fixée à 44 points, dont 43 points engagés sur 11 User Stories (US1 à US11) et 1 point de marge.
+- User Stories entièrement réalisées, testées et validées : les 11 User Stories (US1 à US11) ont été développées, testées et validées sur la branche principale.
+- Calcul de la vélocité réelle : 1 + 5 + 8 + 5 + 3 + 5 + 2 + 1 + 3 + 8 + 2 = 43.
+- Comparaison avec le prévisionnel : la vélocité réelle correspond exactement aux 43 points engagés, soit 97,7 % de la capacité maximale de 44 points (la marge de 1 point n’a pas été consommée).
+- Analyse et explication des écarts : aucun écart négatif n’est à signaler sur le périmètre engagé. Le découpage initial en 29 tâches réparties équitablement entre les 4 membres (10 à 11 pts chacun) et l’estimation par Planning Poker ont permis de tenir la charge prévue.
+- Difficultés rencontrées : aucune difficulté bloquante n’a empêché la livraison des fonctionnalités. Les principaux points de vigilance ont porté sur la coordination autour des tâches partagées (ex. US6 répartie sur plusieurs membres avec la tâche T17) et le maintien de la non-régression lors de l’intégration du pattern Strategy et de la CI.
+
+### Détermination du reste à faire (RAF) :
+
+- User Stories non réalisées : aucune (0 pt).
+- User Stories partiellement réalisées : aucune (0 pt).
+- Fonctionnalités restant à tester : des classes existantes héritées du dépôt restent sans couverture de tests à l’issue du Sprint 1 (dao/, start/, RobotManager, DeplacementAspirateur et DeplacementRapide).
+- Anomalies restant à corriger : aucune anomalie bloquante ouverte sur le périmètre livré du Sprint 1.
+- Travaux de conception restant à finaliser : mise à jour des diagrammes UML, et décision d’architecture à trancher concernant Aspirateur.java / DeplacementAspirateur.java.
+- Dette technique identifiée : collision de nommage entre dao/FileReader.java et java.io.FileReader, ainsi que refactoring de start/ReadFile.java.
+- Travaux liés à la qualité du code et à l’intégration continue : création d’un README.md complet à la racine du dépôt (seul README-STRATEGY.md est présent), intégration du rapport JaCoCo et de l’analyse SonarQube Cloud dans la CI avec vérification de la Quality Gate, et systématisation des revues de code via Pull Request.
+- Intégration dans le Sprint 2 : aucun point de fonctionnalité du Sprint 1 n’est à reporter. En revanche, les travaux de tests, de dette technique, de conception et de qualité identifiés ci-dessus sont directement intégrés dans le backlog du Sprint 2 (notamment via US13, US14, US15, US17, US21 et US22). 
+
