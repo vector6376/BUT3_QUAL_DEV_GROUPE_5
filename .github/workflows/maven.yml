@@ -31,7 +31,13 @@ jobs:
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar --file pom.xml
+        run: >-
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          --file pom.xml
+          -Dsonar.organization=vector6376
+          -Dsonar.projectKey=vector6376_BUT3_QUAL_DEV_GROUPE_5
+          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+          -Dsonar.qualitygate.wait=true
 
       - name: Upload coverage report
         if: always()
