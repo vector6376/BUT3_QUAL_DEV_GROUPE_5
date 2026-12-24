@@ -1,16 +1,16 @@
 # Conception : diagrammes UML et justification des choix (Sprint 2)
 
-Ce document couvre la tâche T2 du Sprint 2 (US14). Il complète [architecture.md](architecture.md), qui analyse le fichier de paramétrage et décrit les quatre étapes du traitement : lecture, interprétation, création, exécution.
+Ce document couvre la tâche T2 du Sprint 2 (US14). Il complète [architecture.md](architecture.md).
 
-Les diagrammes sont écrits en [Mermaid](https://mermaid.js.org/) : GitHub les affiche directement, et ils restent modifiables comme du texte, dans le même commit que le code.
+Les diagrammes sont écrits en [Mermaid](https://mermaid.js.org/).
 
-Les mêmes diagrammes existent en images, pour les voir en grand ou les insérer dans un rapport : [uml/diagramme-classes.png](uml/diagramme-classes.png) et [uml/diagramme-sequence.png](uml/diagramme-sequence.png). Ces images sont générées à partir des blocs Mermaid ci-dessous : si un diagramme change, il faut les régénérer.
+Les mêmes diagrammes existent en images, pour les voir en grand : [uml/diagramme-classes.png](uml/diagramme-classes.png) et [uml/diagramme-sequence.png](uml/diagramme-sequence.png).
 
 Légende : les classes marquées « Sprint 2 » sont à créer pendant ce sprint ; les autres existent déjà depuis le Sprint 1.
 
 ## 1. Diagramme de classes général
 
-Le diagramme montre tout le système. Les classes sont regroupées par étape de la chaîne (lecture, interprétation, création, exécution), puis par famille de robots. Seules les méthodes utiles à la compréhension sont affichées.
+Les classes sont regroupées par étape de la chaîne (lecture, interprétation, création, exécution), puis par famille de robots. Seules les méthodes utiles sont affichées.
 
 ```mermaid
 ---
@@ -131,6 +131,7 @@ classDiagram
     ParseurInstructions ..> Instruction : crée
     ProgrammeRobot o-- Instruction
     RobotFactory ..> Tondeuse : crée
+    RobotFactory ..> Aspirateur : crée
     RobotFactory ..> Drone : crée
 
     ExecuteurInstructions --> Instruction : invoque
@@ -155,9 +156,9 @@ classDiagram
 **Comment le lire**, de haut en bas :
 
 1. `Application` enchaîne les quatre étapes : lire le fichier, l'interpréter en `ProgrammeRobot`, créer le robot avec `RobotFactory`, puis exécuter ses instructions.
-2. **Pattern Command** (paquet `Execution`) : `ExecuteurInstructions` invoque des `Instruction` sans connaître leur détail. Chaque instruction concrète pilote un robot.
-3. **Pattern Strategy** (paquets `RobotsAuSol` et `RobotVolant`) : chaque robot délègue ses mouvements à sa stratégie, qui fait respecter ses limites. La tondeuse choisit `StrategieTondeuse` (une case) ou `DeplacementRapide` (deux cases) selon son mode.
-4. **Pattern Factory** (paquet `Creation`) : `RobotFactory` est le seul endroit qui sait construire chaque type de robot.
+2. **Pattern Command** (`Execution`) : `ExecuteurInstructions` invoque des `Instruction`. Chaque instruction pilote un robot.
+3. **Pattern Strategy** (`RobotsAuSol` et `RobotVolant`) : chaque robot délègue ses mouvements à sa stratégie, qui fait respecter ses limites. La tondeuse choisit `StrategieTondeuse` (une case) ou `DeplacementRapide` (deux cases) selon son mode.
+4. **Pattern Factory** (`Creation`) : `RobotFactory` construit chaque type de robot.
 
 `InstructionDrone` possède une méthode de fabrique par instruction : `decoller`, `atterrir`, `monter`, `descendre`, `tourner`, `volStationnaire`, `deplacerHorizontalement`, `deplacerDiagonalement`, `allerA` et `retourPointDeDepart`. Le diagramme n'en montre que trois.
 
@@ -172,8 +173,6 @@ Les rôles du pattern Command :
 | Client | `ParseurInstructions`, qui crée les commandes à partir du texte |
 
 ## 2. Diagramme de séquence : exécution d'un fichier
-
-Exemple d'une tondeuse. Pour chaque instruction, soit le déplacement réussit, soit l'exécution s'arrête avec un message qui indique l'instruction fautive.
 
 ```mermaid
 sequenceDiagram
@@ -216,36 +215,36 @@ Les erreurs de lecture (fichier absent, vide) et d'interprétation (structure in
 
 Le code actuel mélange tout dans `dao.FileReader` (chemin en dur, lecture, et aucune interprétation). Découper le traitement en quatre étapes apporte trois choses :
 
-- **des erreurs précises** : chaque étape a sa famille d'erreurs (fichier, syntaxe, type inconnu, déplacement), avec un message qui dit où le problème se trouve ;
-- **des tests simples** : on teste l'interprétation avec une liste de chaînes, sans fichier, et l'exécution avec des instructions construites à la main, sans parseur ;
-- **un travail en parallèle** : Nino (lecture et interprétation), Lilian (création) et Anass (exécution) ne travaillent pas dans les mêmes classes, et le contrat entre eux est fixé par `Instruction` et `ProgrammeRobot`.
+- **des erreurs précises** : chaque étape détecte ses propres erreurs (fichier, syntaxe, type inconnu, déplacement), avec un message qui dit où le problème se trouve.
+- **des tests simples** : on teste l'interprétation avec une liste de chaînes, sans fichier, et l'exécution avec des instructions construites à la main, sans parseur.
+- **un travail en parallèle** : Nino (lecture et interprétation), Lilian (création) et Anass (exécution) ne travaillent pas dans les mêmes classes.
 
 ### 3.2 Strategy (conservé du Sprint 1)
 
-Chaque robot délègue ses mouvements à une stratégie (`StrategieTondeuse`, `DeplacementRapide`, `DeplacementAspirateur`, `StrategieDeplacementDrone`). Le Sprint 2 **ne modifie pas** ces stratégies : les instructions les appellent. Ainsi :
+Chaque mouvement d'un robot a une stratégie (`StrategieTondeuse`, `DeplacementRapide`, `DeplacementAspirateur`, `StrategieDeplacementDrone`). Le Sprint 2 ne modifie pas ces stratégies : les instructions les appellent. Ainsi :
 
-- les limites propres à chaque robot (bord de la grille, obstacles, périmètre 3D, état en vol) restent à un seul endroit, déjà testé ;
+- les limites propres à chaque robot (bord de la grille, obstacles, périmètre 3D, état en vol) sont déjà testées.
 - la tondeuse et les autres robots se comportent exactement comme au Sprint 1, ce qui évite les régressions.
 
 ### 3.3 Command, pour les instructions
 
 Chaque instruction du fichier devient un objet `Instruction` qui sait s'exécuter sur un robot.
 
-- **Pourquoi** : sans Command, l'exécuteur contiendrait un grand `switch` sur le texte de l'instruction et sur le type de robot. Chaque nouvelle instruction obligerait à le modifier, et il deviendrait la classe la plus complexe du projet.
+- **Pourquoi** : sans le pattern Command, l'exécuteur contiendrait un grand `switch` sur le texte de l'instruction et sur le type de robot. Chaque nouvelle instruction obligerait à le modifier, et il deviendrait la partie la plus complexe du projet.
 - **Ce que ça apporte** :
-  - l'interprétation (créer les commandes) et l'exécution (les lancer) sont séparées dans le temps : on valide tout le fichier avant de déplacer un robot ;
-  - l'exécuteur traite toutes les instructions de la même façon et peut indiquer le numéro et le libellé de celle qui échoue ;
+  - l'interprétation (créer les commandes) et l'exécution (les lancer) sont séparées dans le temps : on valide le fichier avant de déplacer un robot.
+  - l'exécuteur traite toutes les instructions de la même façon et peut indiquer le numéro et le libellé de celle qui échoue.
   - une instruction se teste seule.
-- **Pourquoi une interface générique `Instruction<R>`** : la tondeuse et l'aspirateur partagent `IRobot`, mais le drone a sa propre API (position 3D, périmètre). Le paramètre `R` permet à un même exécuteur de piloter les deux familles, sans forcer le drone à implémenter `IRobot`, ce qui l'obligerait à exposer une `Grille2D` qui n'a pas de sens pour lui. Le compilateur empêche aussi d'exécuter une `InstructionDrone` sur une tondeuse quand les types sont connus.
+- **Pourquoi une interface générique `Instruction<R>`** : la tondeuse et l'aspirateur partagent `IRobot`, mais le drone a sa propre interface (position 3D, périmètre). Le paramètre `R` permet à un même exécuteur de piloter les deux familles, sans forcer le drone à implémenter `IRobot`, ce qui l'obligerait à exposer une `Grille2D` qui n'a pas de sens pour lui. Le compilateur empêche aussi d'exécuter une `InstructionDrone` sur une tondeuse.
 - **Alternatives écartées** :
-  - un `enum` d'instructions avec une méthode abstraite : impossible de porter des paramètres différents (`MONTER 2`, `ALLER 3 3 2`) proprement ;
+  - un `enum` d'instructions avec une méthode abstraite : impossible de porter des paramètres différents (`MONTER 2`, `ALLER 3 3 2`).
   - appeler directement le robot depuis le parseur : on mélangerait interprétation et exécution, et une erreur à la ligne 10 laisserait le robot déjà déplacé par les lignes 1 à 9.
 
 ### 3.4 Factory, pour la création des robots
 
-`RobotFactory` associe un type lu dans le fichier (`TONDEUSE`, `DRONE`...) au robot à construire.
+`RobotFactory` associe un type lu dans le fichier (`TONDEUSE`, `ASPIRATEUR`, `DRONE`) au robot à construire.
 
-- **Pourquoi** : les constructeurs des robots sont très différents (`Tondeuse(maxX, maxY, x, y, sens, mode)` contre `Drone(Position3D, Perimetre, sens)`). Sans Factory, cette connaissance serait éparpillée dans le parseur ou dans `main`.
+- **Pourquoi** : les constructeurs des robots sont très différents (`Tondeuse(lignes, colonnes, x, y, sens, mode)`, `Aspirateur(lignes, colonnes, x, y, sens)`, `Drone(Position3D, Perimetre, sens)`). Sans Factory, les constructeurs seraient éparpillés dans le parseur ou dans `main`.
 - **Ce que ça apporte** : un seul endroit pour ajouter un type de robot, et un seul endroit pour refuser un type inconnu avec un message explicite.
 
 ### 3.5 Principes SOLID
@@ -269,5 +268,5 @@ Chaque instruction du fichier devient un objet `Instruction` qui sait s'exécute
 
 ### 3.7 Limites connues
 
-- `Drone` n'implémente pas d'interface commune avec les robots au sol, et `StrategieDeplacementDrone` est une classe concrète et pas une interface. `Instruction<R>` contourne le problème pour l'exécution ; une interface commune pourra être extraite si un deuxième robot volant apparaît.
+- `Drone` n'implémente pas d'interface commune avec les robots au sol, et `StrategieDeplacementDrone` est une classe et pas une interface. `Instruction<R>` contourne le problème pour l'exécution, une interface commune pourra être extraite si un deuxième robot volant apparaît.
 - `Drone.monter` et `Drone.descendre` ne font rien, sans erreur, quand le mouvement est impossible. L'exécuteur ne peut donc pas le signaler. La vérification de compatibilité et d'erreurs d'exécution (T5) devra comparer la position avant et après, ou faire évoluer ces méthodes pour qu'elles lèvent une exception.
