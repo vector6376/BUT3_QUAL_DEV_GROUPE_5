@@ -1,6 +1,7 @@
 package modele;
 
 import enumerations.EDirection;
+import exceptions.HorsPerimetreException;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -16,6 +17,24 @@ public class TestDrone {
         assertFalse(PERIMETRE.contient(new Position3D(5, 11, 2)));
         assertFalse(PERIMETRE.contient(new Position3D(5, 5, 6)));
         assertFalse(PERIMETRE.contient(null));
+    }
+
+    @Test(expected = HorsPerimetreException.class)
+    public void constructeurRefuseUnePositionInitialeHorsPerimetre() {
+        new Drone(new Position3D(-1, 2, 0), PERIMETRE, EDirection.NORTH);
+    }
+
+    @Test
+    public void positionHorsPerimetreEstRefuseeSansDeplacerLeDrone() {
+        Drone drone = nouveauDroneAuSol();
+        Position3D positionAvant = drone.getPosition();
+
+        try {
+            drone.setPosition(new Position3D(11, 3, 0));
+            fail("Une position hors périmètre doit être refusée");
+        } catch (HorsPerimetreException attendue) {
+            assertEquals(positionAvant, drone.getPosition());
+        }
     }
 
     @Test(expected = IllegalArgumentException.class)
