@@ -1,6 +1,8 @@
 package modele;
 
 import enumerations.EDirection;
+import exceptions.CoordonneesInvalidesException;
+import exceptions.HorsPerimetreException;
 
 /** Modèle d'un drone évoluant dans un périmètre tridimensionnel. */
 public class Drone {
@@ -15,7 +17,7 @@ public class Drone {
             throw new IllegalArgumentException("La position, le périmètre et l'orientation sont obligatoires");
         }
         if (!perimetre.contient(positionInitiale)) {
-            throw new IllegalArgumentException("La position initiale doit être dans le périmètre autorisé");
+            throw new HorsPerimetreException("La position initiale doit être dans le périmètre autorisé");
         }
 
         this.positionInitiale = positionInitiale;
@@ -32,7 +34,7 @@ public class Drone {
     /** Met à jour la position si elle reste dans le périmètre autorisé. */
     public void setPosition(Position3D position) {
         if (position == null || !perimetre.contient(position)) {
-            throw new IllegalArgumentException("La position doit être dans le périmètre autorisé");
+            throw new HorsPerimetreException("La position doit être dans le périmètre autorisé");
         }
         this.position = position;
         this.enVol = position.getZ() > 0;
@@ -47,7 +49,7 @@ public class Drone {
         Position3D positionDecollage = new Position3D(
                 position.getX(), position.getY(), position.getZ() + 1);
         if (!perimetre.contient(positionDecollage)) {
-            throw new IllegalStateException("Le drone ne peut pas décoller dans ce périmètre");
+            throw new HorsPerimetreException("Le drone ne peut pas décoller dans ce périmètre");
         }
         setPosition(positionDecollage);
     }
@@ -60,7 +62,7 @@ public class Drone {
 
         Position3D positionAtterrissage = new Position3D(position.getX(), position.getY(), 0);
         if (!perimetre.contient(positionAtterrissage)) {
-            throw new IllegalStateException("Le drone ne peut pas atterrir dans ce périmètre");
+            throw new HorsPerimetreException("Le drone ne peut pas atterrir dans ce périmètre");
         }
         setPosition(positionAtterrissage);
     }
@@ -98,11 +100,12 @@ public class Drone {
                     Math.addExact(position.getY(), deltaY),
                     position.getZ());
         } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Le déplacement dépasse les coordonnées représentables", e);
+            throw new CoordonneesInvalidesException(
+                    "Le déplacement dépasse les coordonnées représentables.", e);
         }
 
         if (!perimetre.contient(destination)) {
-            throw new IllegalArgumentException("Le déplacement sort du périmètre autorisé");
+            throw new HorsPerimetreException("Le déplacement sort du périmètre autorisé");
         }
         setPosition(destination);
     }

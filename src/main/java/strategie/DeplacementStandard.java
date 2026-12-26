@@ -2,6 +2,7 @@ package strategie;
 
 import enumerations.EDeplacement;
 import enumerations.EDirection;
+import exceptions.DeplacementInvalideException;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
@@ -67,7 +68,7 @@ public class DeplacementStandard implements StrategieDeplacement {
             // Si la destination est hors grille, la position reste inchangée.
             robot.setCaseFinale(robot.getGrille().getCase(x, y));
         } catch (IndexOutOfBoundsException e) {
-            throw new DeplacementException("Déplacement Impossible !");
+            throw new DeplacementInvalideException("Déplacement impossible : destination hors de la grille.", e);
         }
     }
 }

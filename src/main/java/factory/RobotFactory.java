@@ -3,6 +3,7 @@ package factory;
 import java.util.Locale;
 
 import enumerations.EDirection;
+import exceptions.IncompatibiliteRobotException;
 import interfaces.IRobot;
 import modele.Aspirateur;
 import modele.Drone;
@@ -32,7 +33,7 @@ public final class RobotFactory {
             case ASPIRATEUR:
                 return new Aspirateur(lignes, colonnes, posX, posY, sens);
             case DRONE:
-                throw new IllegalArgumentException(
+                throw new IncompatibiliteRobotException(
                         "Le type DRONE nécessite une position 3D et un périmètre.");
             default:
                 throw new IllegalStateException("Type de robot non pris en charge.");
@@ -43,7 +44,7 @@ public final class RobotFactory {
     public static Drone creerRobot(String type, Position3D positionInitiale,
                                    Perimetre perimetre, EDirection sens) {
         if (typeRobot(type) != TypeRobot.DRONE) {
-            throw new IllegalArgumentException(
+            throw new IncompatibiliteRobotException(
                     "Le type " + type.trim().toUpperCase(Locale.ROOT)
                             + " nécessite les dimensions d'une grille 2D.");
         }

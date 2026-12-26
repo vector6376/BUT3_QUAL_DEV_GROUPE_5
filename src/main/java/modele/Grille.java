@@ -1,5 +1,6 @@
 package modele;
 
+import exceptions.CoordonneesInvalidesException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,7 +21,8 @@ public class Grille {
 		int maxX = cases.get(cases.size() - 1).getX();
         int maxY = cases.get(cases.size() - 1).getY();
         if (x < 0 || y < 0 || x > maxX || y > maxY) {
-            throw new IndexOutOfBoundsException("Case hors de la grille : (" + x + ", " + y + ")");
+            throw new CoordonneesInvalidesException(
+                    "Case hors de la grille : (" + x + ", " + y + ")");
         }
         return this.cases.get(x * (maxY + 1) + y);
 	}
