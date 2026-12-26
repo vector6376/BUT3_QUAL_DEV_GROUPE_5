@@ -54,7 +54,7 @@ public class Drone {
         }
         Position3D positionDecollage = new Position3D(position.getX(), position.getY(), position.getZ() + 1);
         if (!perimetre.contient(positionDecollage)) {
-            throw new HorsPerimetreException("Le drone ne peut pas décoller dans ce périmètre");
+            throw new IllegalStateException("Le drone ne peut pas décoller dans ce périmètre");
         }
         setPosition(positionDecollage);
     }
@@ -66,7 +66,7 @@ public class Drone {
         }
         Position3D positionAtterrissage = new Position3D(position.getX(), position.getY(), 0);
         if (!perimetre.contient(positionAtterrissage)) {
-            throw new HorsPerimetreException("Le drone ne peut pas atterrir dans ce périmètre");
+            throw new IllegalStateException("Le drone ne peut pas atterrir dans ce périmètre");
         }
         setPosition(positionAtterrissage);
     }

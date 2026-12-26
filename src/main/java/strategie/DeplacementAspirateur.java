@@ -2,6 +2,7 @@ package strategie;
 
 import enumerations.EDeplacement;
 import enumerations.EDirection;
+import exceptions.CoordonneesInvalidesException;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 import modele.Case;
@@ -42,6 +43,8 @@ public class DeplacementAspirateur implements StrategieDeplacement {
             final Case prochaineCase;
             try {
                 prochaineCase = robot.getGrille().getCase(x, y);
+            } catch (CoordonneesInvalidesException bordGrille) {
+                return;
             } catch (IndexOutOfBoundsException bordGrille) {
                 return;
             }

@@ -1,7 +1,7 @@
 package exceptions;
 
-/** Signale des coordonnées qui ne désignent pas une position valide sur une grille. */
-public class CoordonneesInvalidesException extends IndexOutOfBoundsException {
+/** Signale des coordonnées qui ne désignent pas une position valide. */
+public class CoordonneesInvalidesException extends IllegalArgumentException {
     private static final long serialVersionUID = 1L;
 
     public CoordonneesInvalidesException(String message) {
@@ -9,7 +9,6 @@ public class CoordonneesInvalidesException extends IndexOutOfBoundsException {
     }
 
     public CoordonneesInvalidesException(String message, Throwable cause) {
-        super(message);
-        initCause(cause);
+        super(message, cause);
     }
 }
