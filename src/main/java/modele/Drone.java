@@ -1,12 +1,8 @@
 package modele;
 
 import enumerations.EDirection;
-<<<<<<< HEAD
-import exceptions.CoordonneesInvalidesException;
 import exceptions.HorsPerimetreException;
-=======
 import strategie.StrategieDeplacementDrone;
->>>>>>> origin/main
 
 /** Drone limité à un périmètre 3d */
 public class Drone {
@@ -132,27 +128,9 @@ public class Drone {
         strategieDeplacement.deplacerHorizontalement(this, deltaX, deltaY);
     }
 
-<<<<<<< HEAD
-        final Position3D destination;
-        try {
-            destination = new Position3D(
-                    Math.addExact(position.getX(), deltaX),
-                    Math.addExact(position.getY(), deltaY),
-                    position.getZ());
-        } catch (ArithmeticException e) {
-            throw new CoordonneesInvalidesException(
-                    "Le déplacement dépasse les coordonnées représentables.", e);
-        }
-
-        if (!perimetre.contient(destination)) {
-            throw new HorsPerimetreException("Le déplacement sort du périmètre autorisé");
-        }
-        setPosition(destination);
-=======
     /** Déplace le drone sur x y et z en même temps */
     public void deplacerDiagonalement(int deltaX, int deltaY, int deltaZ) {
         strategieDeplacement.deplacerDiagonalement(this, deltaX, deltaY, deltaZ);
->>>>>>> origin/main
     }
 
     public Position3D getPositionInitiale() {

@@ -1,5 +1,7 @@
 package strategie;
 
+import exceptions.CoordonneesInvalidesException;
+import exceptions.HorsPerimetreException;
 import modele.Drone;
 import modele.Position3D;
 
@@ -33,10 +35,11 @@ public class StrategieDeplacementDrone {
             destination = new Position3D(Math.addExact(position.getX(), deltaX),
                     Math.addExact(position.getY(), deltaY), Math.addExact(position.getZ(), deltaZ));
         } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Le déplacement dépasse les coordonnées représentables", e);
+            throw new CoordonneesInvalidesException(
+                    "Le déplacement dépasse les coordonnées représentables.", e);
         }
         if (!drone.getPerimetre().contient(destination)) {
-            throw new IllegalArgumentException("Le déplacement sort du périmètre autorisé");
+            throw new HorsPerimetreException("Le déplacement sort du périmètre autorisé");
         }
         drone.setPosition(destination);
     }
