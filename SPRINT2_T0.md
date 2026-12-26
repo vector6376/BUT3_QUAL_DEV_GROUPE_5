@@ -76,3 +76,40 @@ La lecture du réglage de protection de `main` a renvoyé 404. La liste des rule
 - Travaux liés à la qualité du code et à l’intégration continue : création d’un README.md complet à la racine du dépôt (seul README-STRATEGY.md est présent), intégration du rapport JaCoCo et de l’analyse SonarQube Cloud dans la CI avec vérification de la Quality Gate, et systématisation des revues de code via Pull Request.
 - Intégration dans le Sprint 2 : aucun point de fonctionnalité du Sprint 1 n’est à reporter. En revanche, les travaux de tests, de dette technique, de conception et de qualité identifiés ci-dessus sont directement intégrés dans le backlog du Sprint 2 (notamment via US13, US14, US15, US17, US21 et US22). 
 
+<<<<<<< HEAD
+## Capacités et limites des robots — décision de conception
+
+Cette section décrit les comportements implémentés sur la branche `Lilian` au moment de la rédaction. Elle précise la décision concernant `Aspirateur` et `DeplacementAspirateur`.
+
+### Tondeuse
+
+- La tondeuse évolue sur une grille en deux dimensions et possède une orientation parmi les quatre directions cardinales.
+- Les commandes de rotation droite (`D`) et gauche (`G`) changent son orientation sans modifier sa position.
+- La commande d’avance (`A`) parcourt une case en mode standard et deux cases en mode rapide. Le mode peut être changé pendant l’exécution.
+- Un déplacement dont la destination est hors de la grille échoue avec `DeplacementException` et laisse la position inchangée.
+- La stratégie de déplacement ne vérifie pas si la case d’arrivée est un obstacle. La présence d’obstacles dans `Grille` n’empêche donc pas, à elle seule, la tondeuse d’y avancer.
+
+### Drone
+
+- Le drone possède une position en trois dimensions et doit rester dans le `Perimetre` défini par ses bornes X, Y et Z.
+- Il peut décoller d’une unité, atterrir à altitude zéro, tourner d’un quart de tour vers la droite et se déplacer horizontalement en conservant son altitude.
+- Le déplacement horizontal est autorisé uniquement lorsqu’il est en vol. Une position hors périmètre est refusée.
+- Dans l’implémentation actuelle, il n’existe pas de commande de montée ou de descente en vol, de déplacement diagonal ou de vol stationnaire. Le décollage et l’atterrissage sont les seuls changements d’altitude disponibles.
+- Le drone ne met pas en œuvre `IRobot` : cette interface expose une position sur une grille 2D (`Case` et `Grille`), ce qui ne représente pas correctement ses coordonnées 3D.
+
+### Aspirateur
+
+- L’aspirateur évolue sur une grille en deux dimensions, possède une orientation cardinale et met en œuvre `IRobot`.
+- Sa stratégie dédiée, `DeplacementAspirateur`, conserve les commandes de rotation droite et gauche de la stratégie standard.
+- Lors d’une avance, il progresse case par case jusqu’à la case précédant un obstacle ou le bord de la grille. Il ne franchit pas l’obstacle et ne sort pas de la grille.
+- L’arrêt devant un obstacle ou le bord est silencieux : la commande ne signale pas d’erreur et la position reste sur la dernière case accessible.
+- Contrairement à la tondeuse, l’aspirateur vérifie les obstacles pendant toute sa progression.
+
+### Décision
+
+Nous conservons `Aspirateur` comme un type de robot distinct qui implémente `IRobot`, ainsi que `DeplacementAspirateur` comme stratégie dédiée. L’aspirateur partage avec la tondeuse les notions de grille 2D, de case, d’orientation et de commandes de déplacement ; l’interface commune permet donc de les piloter à travers le même contrat. En revanche, leur règle d’avance reste propre à chaque robot : la tondeuse avance d’une distance liée à son mode, tandis que l’aspirateur avance jusqu’à un obstacle ou au bord.
+
+Le drone reste en dehors de `IRobot` tant que cette interface impose les types `Grille` et `Case`. Le faire entrer dans ce contrat nécessiterait de revoir l’abstraction commune pour représenter une position indépendante du support 2D ou 3D.
+
+=======
+>>>>>>> origin/main

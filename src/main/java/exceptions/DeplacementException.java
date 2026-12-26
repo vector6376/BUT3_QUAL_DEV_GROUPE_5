@@ -7,4 +7,8 @@ public class DeplacementException extends Exception {
 	public DeplacementException(String message) {
 		super(message);
 	}
+
+	public DeplacementException(String message, Throwable cause) {
+		super(message, cause);
+	}
 }

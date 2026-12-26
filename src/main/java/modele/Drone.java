@@ -1,6 +1,7 @@
 package modele;
 
 import enumerations.EDirection;
+import exceptions.HorsPerimetreException;
 import strategie.StrategieDeplacementDrone;
 
 /** Drone limité à un périmètre 3d */
@@ -23,7 +24,7 @@ public class Drone {
                     "La position, le périmètre, l'orientation et la stratégie sont obligatoires");
         }
         if (!perimetre.contient(positionInitiale)) {
-            throw new IllegalArgumentException("La position initiale doit être dans le périmètre autorisé");
+            throw new HorsPerimetreException("La position initiale doit être dans le périmètre autorisé");
         }
         this.positionInitiale = positionInitiale;
         this.position = positionInitiale;
@@ -40,7 +41,7 @@ public class Drone {
     /** Change la position si elle reste dans le périmètre */
     public void setPosition(Position3D position) {
         if (position == null || !perimetre.contient(position)) {
-            throw new IllegalArgumentException("La position doit être dans le périmètre autorisé");
+            throw new HorsPerimetreException("La position doit être dans le périmètre autorisé");
         }
         this.position = position;
         this.enVol = position.getZ() > 0;
