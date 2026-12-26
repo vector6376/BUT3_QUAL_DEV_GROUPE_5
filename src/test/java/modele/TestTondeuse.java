@@ -5,7 +5,7 @@ import exceptions.DeplacementException;
 import org.junit.Test;
 import service.RobotManager;
 import strategie.DeplacementRapide;
-import strategie.DeplacementStandard;
+import strategie.StrategieTondeuse;
 
 import static enumerations.EDeplacement.*;
 import static enumerations.EDirection.*;
@@ -21,7 +21,7 @@ public class TestTondeuse {
         }
         assertPosition(tondeuse, 1, 1, NORTH);
         assertEquals(EModeDeplacement.STANDARD, tondeuse.getModeDeplacement());
-        assertTrue(tondeuse.getStrategieDeplacement() instanceof DeplacementStandard);
+        assertTrue(tondeuse.getStrategieDeplacement() instanceof StrategieTondeuse);
     }
 
     @Test

@@ -6,8 +6,7 @@ import exceptions.DeplacementInvalideException;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
-/** Déplacement historique : avancer d'une case, pivoter de 90 degrés. */
-public class DeplacementStandard implements StrategieDeplacement {
+public class StrategieTondeuse implements StrategieDeplacement {
 
     @Override
     public void deplacer(IRobot robot, EDeplacement commande) throws DeplacementException {
@@ -29,13 +28,13 @@ public class DeplacementStandard implements StrategieDeplacement {
         }
     }
 
-    /** Point d'extension permettant à une stratégie de changer la distance. */
+    /** distance parcourue pour avancer */
     protected int nombreCasesParAvance() {
         return 1;
     }
 
     private void tourner(IRobot robot, int sensRotation) {
-        // Ordre horaire : N, E, S, W.
+        // ordre horaire nord est sud ouest
         EDirection[] directions = {EDirection.NORTH, EDirection.EAST,
                 EDirection.SOUTH, EDirection.WEST};
         int index = -1;
@@ -65,7 +64,7 @@ public class DeplacementStandard implements StrategieDeplacement {
             default: throw new IllegalArgumentException("Orientation inconnue");
         }
         try {
-            // Si la destination est hors grille, la position reste inchangée.
+            // destination hors grille position inchangée
             robot.setCaseFinale(robot.getGrille().getCase(x, y));
         } catch (IndexOutOfBoundsException e) {
             throw new DeplacementInvalideException("Déplacement impossible : destination hors de la grille.", e);

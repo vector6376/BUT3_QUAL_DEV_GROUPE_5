@@ -6,18 +6,17 @@ import org.junit.Test;
 
 public class TestGrille {
 
-    private Grille grille;
+    private Grille2D grille;
 
     @Before
     public void setUp() {
-        // Création d'une grille de 5 * 5 = 25 cases
-        this.grille = new Grille(5,5);
+        // Les coordonnées vont de 0 à 5, soit 36 cases
+        this.grille = new Grille2D(5,5);
     }
 
     @Test
     public void testVerifierNombreCases() {
         System.out.println("testVerifierNombreCases");
-        // l'objectif est de véifier que la grille contient bien le nombre de cases désiré.
         Assert.assertEquals(36, grille.getTaille());
     }
 

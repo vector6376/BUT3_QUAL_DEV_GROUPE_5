@@ -4,19 +4,15 @@ import exceptions.CoordonneesInvalidesException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Grille {
+public class Grille2D {
 
-	// Une grille contient un ensemble de cases.
 	private List<Case> cases;
 	
-	// Un tableau de 5 x 5 contient 36 éléments.
 	public int getTaille( ) {
 		return cases.size();
 	}
 
-	/**
-	 * @return : La case de coordonnées x et y.
-	 */
+	/** Renvoie la case aux coordonnées demandées */
 	public Case getCase(int x, int y) {
 		int maxX = cases.get(cases.size() - 1).getX();
         int maxY = cases.get(cases.size() - 1).getY();
@@ -27,23 +23,20 @@ public class Grille {
         return this.cases.get(x * (maxY + 1) + y);
 	}
 
-	/** Marque une case de la grille comme obstacle. */
+	/** Marque la case comme obstacle */
 	public void ajouterObstacle(int x, int y) {
 		getCase(x, y).setObstacle(true);
 	}
 
-	/** Indique si la case aux coordonnées données contient un obstacle. */
+	/** Indique si la case contient un obstacle */
 	public boolean estObstacle(int x, int y) {
 		return getCase(x, y).isObstacle();
 	}
 
-	public Grille(int lignes, int colonnes) {
+	public Grille2D(int lignes, int colonnes) {
 		initGrille(lignes, colonnes);
 	}
 
-	/*
-	 * Initialisation de la grille...
-	 */
 	private void initGrille(int lignes, int colonnes) {
 		cases = new ArrayList<>();
 		for (int x = 0; x <= lignes; x++) {

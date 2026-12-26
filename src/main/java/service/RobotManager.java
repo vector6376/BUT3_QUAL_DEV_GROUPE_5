@@ -5,7 +5,7 @@ import exceptions.DeplacementException;
 import exceptions.ErreurExecutionException;
 import interfaces.IRobot;
 
-/** Contexte du pattern Strategy : délègue le déplacement au robot. */
+/** Délègue les déplacements à la stratégie du robot */
 public class RobotManager {
     private final IRobot robot;
 

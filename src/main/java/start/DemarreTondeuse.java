@@ -11,7 +11,7 @@ import java.util.logging.Logger;
 import static enumerations.EDeplacement.*;
 import static enumerations.EDirection.*;
 
-/** Démonstration de deux stratégies sur une même interface RobotManager. */
+/** Démonstration des stratégies de la tondeuse */
 public class DemarreTondeuse {
     private static final Logger LOGGER = Logger.getLogger(DemarreTondeuse.class.getName());
 
