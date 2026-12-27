@@ -94,6 +94,27 @@ public class TestStrategieDeplacementDrone {
         }
     }
 
+    @Test
+    public void deplacementDiagonalSansChangementEnXOuEnYEstRefuse() {
+        Drone drone = droneEnVol(5, 5, 2);
+        StrategieDeplacementDrone strategie = new StrategieDeplacementDrone();
+
+        for (int[] delta : new int[][] {{0, 1, 1}, {1, 0, 1}}) {
+            try {
+                strategie.deplacerDiagonalement(drone, delta[0], delta[1], delta[2]);
+                fail("Un déplacement diagonal doit modifier x, y et z");
+            } catch (IllegalArgumentException e) {
+                assertEquals("Un déplacement diagonal doit modifier x y et z", e.getMessage());
+            }
+        }
+        assertEquals(new Position3D(5, 5, 2), drone.getPosition());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void droneObligatoire() {
+        new StrategieDeplacementDrone().deplacerHorizontalement(null, 1, 0);
+    }
+
     private static Drone droneEnVol(int x, int y, int z) {
         return new Drone(new Position3D(x, y, z), PERIMETRE, EDirection.NORTH);
     }
