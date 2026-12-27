@@ -1,7 +1,7 @@
 package commande;
 
 import exceptions.DeplacementException;
-import exceptions.DeplacementInvalideException;
+import exceptions.HorsPerimetreException;
 import modele.Drone;
 import service.PilotageDroneService;
 
@@ -10,7 +10,7 @@ public final class InstructionDrone implements Instruction<Drone> {
 
     @FunctionalInterface
     private interface Action {
-        void appliquer(Drone drone) throws DeplacementInvalideException;
+        void appliquer(Drone drone) throws DeplacementException;
     }
 
     private final String libelle;
@@ -30,11 +30,11 @@ public final class InstructionDrone implements Instruction<Drone> {
     }
 
     public static InstructionDrone monter(int distance) {
-        return new InstructionDrone("MONTER " + distance, drone -> drone.monter(distance));
+        return new InstructionDrone("MONTER " + distance, drone -> changerAltitude(drone, distance, "monter"));
     }
 
     public static InstructionDrone descendre(int distance) {
-        return new InstructionDrone("DESCENDRE " + distance, drone -> drone.descendre(distance));
+        return new InstructionDrone("DESCENDRE " + distance, drone -> changerAltitude(drone, distance, "descendre"));
     }
 
     public static InstructionDrone tourner() {
@@ -64,6 +64,26 @@ public final class InstructionDrone implements Instruction<Drone> {
         return new InstructionDrone("RETOUR", drone -> new PilotageDroneService(drone).retourPointDeDepart());
     }
 
+    // Drone.monter et Drone.descendre ne disent rien quand ils échouent : on vérifie l'altitude //
+    private static void changerAltitude(Drone drone, int distance, String mouvement) {
+        if (distance <= 0) {
+            throw new IllegalArgumentException("La distance pour " + mouvement + " doit être strictement positive");
+        }
+        if (!drone.isEnVol()) {
+            throw new IllegalStateException("Le drone doit être en vol pour " + mouvement);
+        }
+        int altitudeAvant = drone.getPosition().getZ();
+        if ("monter".equals(mouvement)) {
+            drone.monter(distance);
+        } else {
+            drone.descendre(distance);
+        }
+        if (drone.getPosition().getZ() == altitudeAvant) {
+            throw new HorsPerimetreException("Le drone ne peut pas " + mouvement + " de " + distance
+                    + " : le périmètre autorisé serait dépassé");
+        }
+    }
+
     // Exécute l'action et ramène les refus du drone à une DeplacementException //
     @Override
     public void executer(Drone drone) throws DeplacementException {
@@ -72,11 +92,14 @@ public final class InstructionDrone implements Instruction<Drone> {
         }
         try {
             action.appliquer(drone);
-        } catch (DeplacementInvalideException | IllegalStateException | IllegalArgumentException e) {
-            DeplacementException erreur = new DeplacementException(e.getMessage());
-            erreur.initCause(e);
-            throw erreur;
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            throw new DeplacementException(e.getMessage(), e);
         }
+    }
+
+    @Override
+    public boolean accepte(Object robot) {
+        return robot instanceof Drone;
     }
 
     @Override
