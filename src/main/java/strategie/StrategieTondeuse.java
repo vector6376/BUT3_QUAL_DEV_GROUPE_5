@@ -2,6 +2,8 @@ package strategie;
 
 import enumerations.EDeplacement;
 import enumerations.EDirection;
+import exceptions.CoordonneesInvalidesException;
+import exceptions.DeplacementInvalideException;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
@@ -65,8 +67,10 @@ public class StrategieTondeuse implements StrategieDeplacement {
         try {
             // destination hors grille position inchangée
             robot.setCaseFinale(robot.getGrille().getCase(x, y));
+        } catch (CoordonneesInvalidesException e) {
+            throw new DeplacementInvalideException("Déplacement impossible : destination hors de la grille.", e);
         } catch (IndexOutOfBoundsException e) {
-            throw new DeplacementException("Déplacement Impossible !");
+            throw new DeplacementInvalideException("Déplacement impossible : destination hors de la grille.", e);
         }
     }
 }
