@@ -23,6 +23,11 @@ public class InstructionDeplacementSol implements Instruction<IRobot> {
         robot.getStrategieDeplacement().deplacer(robot, commande);
     }
 
+    @Override
+    public boolean accepte(Object robot) {
+        return robot instanceof IRobot;
+    }
+
     public EDeplacement getCommande() {
         return commande;
     }

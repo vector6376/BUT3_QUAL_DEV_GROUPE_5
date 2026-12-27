@@ -64,6 +64,17 @@ public class TestInstructionDeplacementSol {
     }
 
     @Test
+    public void accepteUniquementUnRobotAuSol() {
+        InstructionDeplacementSol instruction = new InstructionDeplacementSol(EDeplacement.A);
+
+        assertTrue(instruction.accepte(new Tondeuse(5, 5, 1, 1, EDirection.NORTH)));
+        assertTrue(instruction.accepte(new modele.Aspirateur(5, 5, 1, 1, EDirection.NORTH)));
+        assertFalse(instruction.accepte(new modele.Drone(new modele.Position3D(1, 1, 0),
+                new modele.Perimetre(0, 5, 0, 5, 0, 3), EDirection.NORTH)));
+        assertFalse(instruction.accepte(null));
+    }
+
+    @Test
     public void libelleEtCommande() {
         InstructionDeplacementSol instruction = new InstructionDeplacementSol(EDeplacement.G);
 

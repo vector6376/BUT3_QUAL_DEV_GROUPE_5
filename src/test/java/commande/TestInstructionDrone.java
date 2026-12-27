@@ -3,6 +3,7 @@ package commande;
 import enumerations.EDirection;
 import exceptions.DeplacementException;
 import exceptions.DeplacementInvalideException;
+import exceptions.HorsPerimetreException;
 import modele.Drone;
 import modele.Perimetre;
 import modele.Position3D;
@@ -101,7 +102,7 @@ public class TestInstructionDrone {
             InstructionDrone.allerA(9, 9, 1).executer(drone);
             fail("Une cible hors périmètre doit lever une DeplacementException");
         } catch (DeplacementException e) {
-            assertTrue(e.getCause() instanceof DeplacementInvalideException);
+            assertTrue(e instanceof DeplacementInvalideException);
             assertEquals(new Position3D(1, 1, 1), drone.getPosition());
         }
     }
@@ -117,6 +118,85 @@ public class TestInstructionDrone {
             assertTrue(e.getCause() instanceof IllegalArgumentException);
             assertEquals(new Position3D(1, 1, 1), drone.getPosition());
         }
+    }
+
+    @Test
+    public void monterAuDelaDuPlafondEstRefuse() {
+        Drone drone = nouveauDroneEnVol();
+
+        try {
+            InstructionDrone.monter(5).executer(drone);
+            fail("Monter au-delà du plafond doit lever une DeplacementException");
+        } catch (DeplacementException e) {
+            assertTrue(e.getCause() instanceof HorsPerimetreException);
+            assertEquals("Le drone ne peut pas monter de 5 : le périmètre autorisé serait dépassé", e.getMessage());
+            assertEquals(new Position3D(1, 1, 1), drone.getPosition());
+        }
+    }
+
+    @Test
+    public void monterJusquAuPlafondEstAccepte() throws DeplacementException {
+        Drone drone = nouveauDroneEnVol();
+
+        InstructionDrone.monter(2).executer(drone);
+
+        assertEquals(3, drone.getPosition().getZ());
+    }
+
+    @Test
+    public void descendreSousLeSolEstRefuse() {
+        Drone drone = nouveauDroneEnVol();
+
+        try {
+            InstructionDrone.descendre(2).executer(drone);
+            fail("Descendre sous le sol doit lever une DeplacementException");
+        } catch (DeplacementException e) {
+            assertTrue(e.getCause() instanceof HorsPerimetreException);
+            assertEquals(new Position3D(1, 1, 1), drone.getPosition());
+        }
+    }
+
+    @Test
+    public void descendreJusquAuSolPoseLeDrone() throws DeplacementException {
+        Drone drone = nouveauDroneEnVol();
+
+        InstructionDrone.descendre(1).executer(drone);
+
+        assertEquals(0, drone.getPosition().getZ());
+        assertFalse(drone.isEnVol());
+    }
+
+    @Test
+    public void monterAuSolEstRefuse() {
+        try {
+            InstructionDrone.monter(1).executer(nouveauDroneAuSol());
+            fail("Monter au sol doit lever une DeplacementException");
+        } catch (DeplacementException e) {
+            assertEquals("Le drone doit être en vol pour monter", e.getMessage());
+        }
+    }
+
+    @Test
+    public void distanceNulleOuNegativeEstRefusee() {
+        Drone drone = nouveauDroneEnVol();
+
+        for (InstructionDrone instruction : new InstructionDrone[] {
+                InstructionDrone.monter(0), InstructionDrone.descendre(-1) }) {
+            try {
+                instruction.executer(drone);
+                fail(instruction + " doit être refusée");
+            } catch (DeplacementException e) {
+                assertTrue(e.getCause() instanceof IllegalArgumentException);
+            }
+        }
+        assertEquals(new Position3D(1, 1, 1), drone.getPosition());
+    }
+
+    @Test
+    public void accepteUniquementUnDrone() {
+        assertTrue(InstructionDrone.decoller().accepte(nouveauDroneAuSol()));
+        assertFalse(InstructionDrone.decoller().accepte(new modele.Tondeuse(5, 5, 1, 1, EDirection.NORTH)));
+        assertFalse(InstructionDrone.decoller().accepte(null));
     }
 
     @Test(expected = DeplacementException.class)
