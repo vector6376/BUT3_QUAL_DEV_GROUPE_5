@@ -1,0 +1,4 @@
+# Demo aspirateur
+ASPIRATEUR 5 5
+0 0 E
+AADAA
