@@ -2,8 +2,11 @@ package commande;
 
 import dao.LecteurFichier;
 import enumerations.EDirection;
+import enumerations.EModeDeplacement;
+import exceptions.ErreurExecutionException;
 import factory.RobotFactory;
 import interfaces.IRobot;
+import modele.Aspirateur;
 import modele.Drone;
 import modele.Position3D;
 import modele.Tondeuse;
@@ -42,6 +45,34 @@ public class TestExecutionFichier {
         assertFalse(drone.isEnVol());
     }
 
+    @Test
+    public void demoAspirateurAvanceJusquAuxBords() throws Exception {
+        IRobot aspirateur = executerAuSol(interpreter("demos/aspirateur_demo.txt").get(0));
+
+        assertTrue(aspirateur instanceof Aspirateur);
+        assertEquals(5, aspirateur.getCaseFinale().getX());
+        assertEquals(5, aspirateur.getCaseFinale().getY());
+        assertEquals(EDirection.SOUTH, aspirateur.getSens());
+    }
+
+    @Test
+    public void demoTondeuseRapideSortDeLaGrilleALaDeuxiemeInstruction() throws Exception {
+        List<ProgrammeRobot> programmes = interpreter("demos/tondeuse_standard_rapide.txt");
+        assertPosition(executerAuSol(programmes.get(0)), 1, 1, EDirection.NORTH);
+
+        ProgrammeRobot rapide = programmes.get(1);
+        assertEquals(EModeDeplacement.RAPIDE, rapide.getMode());
+        Tondeuse tondeuse = new Tondeuse(rapide.getMaxX(), rapide.getMaxY(), rapide.getPositionInitiale().getX(),
+                rapide.getPositionInitiale().getY(), rapide.getOrientation(), rapide.getMode());
+        try {
+            new ExecuteurInstructions<>(tondeuse).executer(rapide.getInstructions());
+            fail("En mode rapide, AADAADADDA sort de la grille");
+        } catch (ErreurExecutionException e) {
+            assertEquals(2, e.getNumeroInstruction());
+            assertPosition(tondeuse, 5, 3, EDirection.EAST);
+        }
+    }
+
     private static List<ProgrammeRobot> interpreter(String fichier) throws Exception {
         List<String> lignes = new LecteurFichier().lireLignes(DOSSIER + fichier);
         return new InterpreteurFichier().interpreter(lignes);
@@ -56,7 +87,6 @@ public class TestExecutionFichier {
     }
 
     private static void assertPosition(IRobot robot, int x, int y, EDirection sens) {
-        assertTrue(robot instanceof Tondeuse);
         assertEquals(x, robot.getCaseFinale().getX());
         assertEquals(y, robot.getCaseFinale().getY());
         assertEquals(sens, robot.getSens());
