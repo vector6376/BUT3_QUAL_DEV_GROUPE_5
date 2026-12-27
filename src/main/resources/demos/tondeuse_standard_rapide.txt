@@ -1,0 +1,8 @@
+# Demo tondeuses standard et rapide
+TONDEUSE 5 5
+1 2 N
+GAGAGAGAA
+
+TONDEUSE 5 5 RAPIDE
+3 3 E
+AADAADADDA
