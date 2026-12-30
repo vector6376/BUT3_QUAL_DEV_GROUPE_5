@@ -1,46 +1,68 @@
-# Bilan du Sprint 2
+# Bilan des Sprints 1 et 2
 
-## Mesure locale
+## État du bilan
 
-Le bilan part de `dev` au commit `89cb16a`. La mesure inclut les modifications de cette branche de travail. La commande `mvn -B clean verify` termine avec succès et produit le rapport `target/site/jacoco/index.html`.
-
-Les 184 tests passent. Les valeurs JaCoCo sont lues dans `target/site/jacoco/jacoco.xml`.
-
-## Tableau de 14 indicateurs
-
-La liste officielle des 14 indicateurs n’apparaît pas dans les documents du dépôt. Le tableau propose une sélection à partir des mesures disponibles. Les indicateurs Sonar du T0 portent sur l’ensemble de `main`. Les dernières mesures accessibles dans le contrôle de la PR 15 portent sur le code nouveau de cette PR. Ces périmètres ne permettent pas de calculer une évolution directe.
-
-| Indicateur | T0 | Dernière mesure disponible |
-|---|---:|---|
-| 1. Tests exécutés | 58 | 184 en local |
-| 2. Tests réussis | 58 | 184 en local |
-| 3. Échecs et erreurs | 0 et 0 | 0 et 0 en local |
-| 4. JaCoCo, instructions | 74,4 % (1 376/1 850) | 87,2 % (3 773/4 328) |
-| 5. JaCoCo, branches | 72,8 % (147/202) | 83,9 % (319/380) |
-| 6. JaCoCo, lignes | 76,8 % (324/422) | 89,7 % (764/852) |
-| 7. CI | Succès sur `main` | Succès sur `dev` avant les modifications locales |
-| 8. Sonar, couverture | 75,5 % globale | 100,0 % sur le code nouveau de la PR 15 |
-| 9. Sonar, duplication | 0,0 % globale | 0,0 % sur le code nouveau de la PR 15 |
-| 10. Sonar, dette technique | 0 | Valeur globale non relevée |
-| 11. Sonar, fiabilité | A, 0 problème ouvert | Note globale non relevée |
-| 12. Sonar, maintenabilité | A, 0 problème ouvert | Note globale non relevée |
-| 13. Sonar, nouvelles anomalies | Période non relevée | 0 sur la PR 15 |
-| 14. Quality Gate | Passed sur `main` | Passed sur la PR 15 |
-
-Sources du T0 et de la mesure locale dans [SPRINT2_T0.md](SPRINT2_T0.md) et le rapport JaCoCo. La [CI de `dev`](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/actions/runs/52179916855) et les [contrôles de la PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15/checks) concernent le code avant les modifications locales. Une nouvelle PR permettra de relever les contrôles de cette branche.
-
-Les instructions couvertes progressent de 12,8 points depuis le T0. Les lignes progressent de 12,9 points. La couverture des méthodes atteint 91,0 % (192/211).
-
-## Qualité et tests
-
-Les tests ajoutés couvrent les couches de la grille 3D, leurs obstacles et les limites des coordonnées. Ils vérifient aussi des en-têtes de fichiers et les déplacements de l’aspirateur vers le nord et l’ouest. Un périmètre de drone dont l’altitude minimale est négative produit maintenant une `FormatFichierException` avec le numéro de ligne.
-
-Les deux classes de démarrage restent sans couverture de lignes. Elles servent de points d’entrée de démonstration. La couverture ne prouve pas à elle seule que tous les comportements sont validés.
+Ce bilan est provisoire. La branche de travail part de `dev` au commit `89cb16a`. Les mesures locales incluent les modifications de cette branche. Les critères de fin du sprint prévoient une intégration dans `main` et une validation par l’équipe.
 
 ## Bilan Agile
 
-Les contributions d’architecture, de lecture et d’interprétation des fichiers, d’exécution et de tests sont intégrées dans `dev`. Les PR 14 et 15 ont été fusionnées dans `dev`. Les mesures locales incluent ensuite les modifications de la présente branche.
+Au Sprint 1, la capacité était de 44 points et 43 points étaient engagés. Les 11 US ont été validées pour une vélocité réelle de 43 points. Le RAF des US était de 0 point. Les travaux de qualité, de conception et de CI ont été reportés au Sprint 2.
 
-La vélocité prévisionnelle et les points des User Stories du Sprint 2 ne figurent pas dans les documents du dépôt. La vélocité réelle et le reste à faire en points nécessitent les estimations du tableau Trello et la validation des User Stories par l’équipe. Aucun total de points n’est supposé ici.
+Au Sprint 2, la capacité prévue est de 43 points, dont 42 engagés et 1 de marge. La vélocité réelle reste à arrêter après validation des critères de fin pour chaque US. Une US partielle compte pour 0 point.
 
-Le statut de T19 reste à confirmer par l’équipe. La revue de cette branche, les contrôles de sa PR et les mesures globales Sonar restent à relever avant de déclarer le bilan définitivement validé.
+| US | Points | État observé |
+|---|---:|---|
+| US12 | 2 | Relevé T0 et bilan S1 dans `main`, PR 6 |
+| US13 | 2 | CI et JaCoCo dans `main`, PR 6 |
+| US14 | 3 | Architecture et UML dans `main`, PR 7, 8 et 11 |
+| US15 | 3 | Lecture du fichier dans `main`, PR 13 |
+| US16 | 5 | Interprétation et démonstrations dans `main`, PR 13 |
+| US17 | 3 | Factory et décision de conception dans `main`, PR 11 |
+| US18 | 8 | Exécution présente dans `main`, compléments de la PR 14 dans `dev` |
+| US19 | 3 | Tests de lecture et syntaxe dans `main`, PR 13, complétés sur cette branche |
+| US20 | 3 | Cas d’exécution et tests complémentaires dans `dev`, PR 14 et 15 |
+| US21 | 6 | Couverture locale mesurée, contrôles globaux à confirmer |
+| US22 | 2 | README complété sur cette branche, validation d’équipe encore ouverte |
+| US23 | 2 | Bilan sur cette branche, intégration et validation encore ouvertes |
+
+Les US12 à US17 et US19 représentent 21 points livrés dans `main` et candidats à la validation. Si leurs critères de fin sont tous validés, elles donnent 21 points réalisés et 21 points de RAF sur les 42 engagés. Ce calcul reste conditionnel. Les US18, US20, US21, US22 et US23 ne sont pas comptées comme terminées ici.
+
+Le principal écart observable concerne l’intégration des derniers compléments de `dev` et de la branche de bilan dans `main`. La coordination des validations et des mesures finales reste nécessaire. Les disponibilités individuelles et les difficultés vécues doivent être confirmées par l’équipe.
+
+## Comparaison des 14 indicateurs
+
+| Indicateur | Fin du Sprint 1 | Sprint 2 | Évolution |
+|---|---|---|---|
+| Vélocité prévisionnelle | 44 pts de capacité | 43 pts de capacité, 42 engagés | −1 pt de capacité |
+| Vélocité réelle | 43 pts | Non arrêtée | À calculer après validation |
+| RAF en points d’effort | 0 pt pour les US | 21 pts conditionnels, voir bilan Agile | À confirmer |
+| Nombre de tests unitaires | 58 | 187 en local | +129 |
+| Nombre de tests en échec | 0 | 0 en local | Stable |
+| Couverture du code | 74,4 % JaCoCo, instructions | 87,6 % JaCoCo, instructions | +13,2 points |
+| Duplication du code | 0,0 % globale sur Sonar | 0,0 % sur le code nouveau de la PR 15 | Périmètres différents |
+| Dette technique | Collision `FileReader` et refactoring `ReadFile` identifiés, dette Sonar 0 | `LecteurFichier` remplace `FileReader`, `ReadFile` utilise le lecteur, dette Sonar globale non relevée | Refactoring réalisé, mesure globale à confirmer |
+| Problèmes de fiabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 15, note globale non relevée | Périmètres différents |
+| Problèmes de maintenabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 15, note globale non relevée | Périmètres différents |
+| Problèmes de sécurité | Voir le relevé T0 | Non renseigné dans ce bilan | Non évaluée |
+| Security Hotspots non examinés | Voir le relevé T0 | Non renseigné dans ce bilan | Non évaluée |
+| Quality Gate | Passed sur `main` au T0 | Passed sur la PR 15 | Résultat de la branche de travail à confirmer |
+| État du pipeline CI | Succès sur `main` au T0 | Succès sur `dev` avant les changements de cette branche | CI de la branche à confirmer |
+
+La couverture Sonar globale au T0 était de 75,5 %. Le contrôle de la PR 15 indique 100,0 % de couverture sur le code nouveau. Ces valeurs ne se comparent pas directement. Les mesures globales Sonar du Sprint 2 ne sont pas disponibles dans les éléments consultés.
+
+Les 187 tests et la couverture locale proviennent de `mvn -B clean verify` et de `target/site/jacoco/jacoco.xml`. Les branches atteignent 82,9 % et les lignes 89,6 %. Le [relevé T0](SPRINT2_T0.md), la [CI de dev](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/actions/runs/52179916855) et les [contrôles de la PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15/checks) donnent les références utilisées.
+
+## Qualité et améliorations
+
+Les tests ajoutés couvrent la grille 3D, les en-têtes, les déplacements de l’aspirateur et le lancement d’un fichier. Un périmètre avec une altitude minimale négative produit une erreur de format explicite.
+
+`LecteurFichier`, `RobotManager` et `DeplacementRapide` ont désormais respectivement 96,8 %, 100 % et 100 % de lignes couvertes. `DeplacementAspirateur` atteint 86,7 %. Les anciens points d’entrée de démonstration `ReadFile` et `DemarreTondeuse` restent à 0 % sur les lignes. Le nouveau lanceur est testé pour le drone, le mode rapide et un fichier absent. Les anciens points d’entrée pourront être testés davantage si leur comportement évolue.
+
+Le contrôle de la PR 15 indique 0 nouvelle anomalie et une Quality Gate passée. Les mesures globales et les éventuelles anomalies restantes demandent encore une validation sur la version intégrée. Les éléments non mesurés sont laissés ouverts. Les [notes de revue](docs/revues-sprint2.md) portent sur les PR 14 et 15 après leur fusion.
+
+## Actions restantes
+
+- Faire relire et intégrer les derniers changements de `dev` et de cette branche dans `main` selon le processus de l’équipe.
+- Valider les critères de fin des US et reporter la vélocité et le RAF définitifs dans Trello et ce bilan.
+- Compléter les mesures globales Sonar et justifier les éventuels écarts avec des données du même périmètre.
+- Confirmer avec l’équipe les éléments restants de US22 et conserver les preuves des revues réellement effectuées.

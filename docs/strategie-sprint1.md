@@ -1,4 +1,8 @@
-# Tondeuse — Design Pattern Strategy
+# Historique du Sprint 1
+
+Ce document conserve les mesures et la présentation de la stratégie à la fin du Sprint 1. Les instructions actuelles sont dans le [README](../README.md).
+
+## Tondeuse — Design Pattern Strategy
 
 ## Modifications
 
