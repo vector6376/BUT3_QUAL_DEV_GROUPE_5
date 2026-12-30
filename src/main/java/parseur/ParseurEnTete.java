@@ -133,6 +133,10 @@ public class ParseurEnTete {
             throw new FormatFichierException(
                     "Ligne " + numeroLigne + " : bornes de périmètre incohérentes (min > max).");
         }
+        if (minZ < 0) {
+            throw new FormatFichierException(
+                    "Ligne " + numeroLigne + " : minZ doit être positif ou nul.");
+        }
         return new EnTeteRobot("DRONE", 0, 0, null, new Perimetre(minX, maxX, minY, maxY, minZ, maxZ));
     }
 

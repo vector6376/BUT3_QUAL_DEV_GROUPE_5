@@ -1,16 +1,16 @@
 # Référence T0 du Sprint 2
 
-Relevé effectué le 23/12/2026 avant les modifications du Sprint 2.
+On a fait ce relevé le 23/12/2026, avant les modifications du Sprint 2.
 
 ## Référence Git
 
 - Commit mesuré : `23112d7`
-- `origin/main` pointe sur ce commit. Le checkout local était sur `dev`, au même commit que `origin/main`.
-- La branche locale `main` était en retard de sept commits ; elle n'a pas servi au relevé.
+- Au moment du relevé, `dev` et `origin/main` étaient sur ce commit.
+- Le `main` local avait sept commits de retard. On a donc fait le relevé depuis `dev`.
 
 ## Tests et couverture locale
 
-Commande exécutée : `mvn clean test jacoco:report`
+On a lancé `mvn clean test jacoco:report`.
 
 | Indicateur | Valeur T0 |
 |---|---:|
@@ -27,7 +27,7 @@ Le rapport JaCoCo est dans `target/site/jacoco/index.html`.
 
 ## SonarQube Cloud
 
-Mesures globales de `main`, analyse du 30/11/2026 sur le commit `23112d7`.
+Les mesures portent sur tout `main`. L’analyse date du 30/11/2026, au commit `23112d7`.
 
 | Indicateur | Valeur T0 |
 |---|---:|
@@ -41,45 +41,44 @@ Mesures globales de `main`, analyse du 30/11/2026 sur le commit `23112d7`.
 | Security Hotspots | 0 |
 | Quality Gate | Passed |
 
-Le tableau SonarCloud indiquait 911 lignes de code. Le projet est privé. Le secret GitHub `SONAR_TOKEN` existe. Aucun fichier `sonar-project.properties` n'était présent. Le POM contenait une clé Sonar différente de celle fournie par le workflow `ci.yml`.
+SonarCloud indiquait 911 lignes de code. Le projet était privé et le secret GitHub `SONAR_TOKEN` était présent. Il manquait le fichier `sonar-project.properties`. La clé Sonar du POM était différente de celle du workflow `ci.yml`.
 
 ## GitHub Actions et règles de branche
 
-Les deux workflows ont réussi sur `main` au commit `23112d7`, le 30/11/2026 vers 10:45 UTC :
+Les deux workflows sont passés sur `main` au commit `23112d7`, le 30/11/2026 vers 10:45 UTC.
 
 - `CI Java - SonarQube Cloud` : succès ; le journal Sonar indique `QUALITY GATE STATUS: PASSED`.
 - `Java CI with Maven` : succès.
 
-Deux workflows compilent donc le projet. `ci.yml` lance aussi l'analyse SonarCloud. `maven.yml` contient `branch` au singulier dans son filtre `push`.
+Les deux workflows compilent le projet. `ci.yml` lance aussi SonarCloud. Dans `maven.yml`, le filtre `push` utilise `branch` au singulier.
 
 La lecture du réglage de protection de `main` a renvoyé 404. La liste des rulesets GitHub a renvoyé 403 avec le message indiquant qu'un dépôt privé nécessite GitHub Pro pour cette fonctionnalité.
 
 ## Bilan Sprint 1
 
-### Détermination de la vélocité réelle de l'équipe
+### Vélocité du Sprint 1
 
-- Rappel de la vélocité prévisionnelle : la capacité prévisionnelle du Sprint 1 était fixée à 44 points, dont 43 points engagés sur 11 User Stories (US1 à US11) et 1 point de marge.
-- User Stories entièrement réalisées, testées et validées : les 11 User Stories (US1 à US11) ont été développées, testées et validées sur la branche principale.
-- Calcul de la vélocité réelle : 1 + 5 + 8 + 5 + 3 + 5 + 2 + 1 + 3 + 8 + 2 = 43.
-- Comparaison avec le prévisionnel : la vélocité réelle correspond exactement aux 43 points engagés, soit 97,7 % de la capacité maximale de 44 points (la marge de 1 point n’a pas été consommée).
-- Analyse et explication des écarts : aucun écart négatif n’est à signaler sur le périmètre engagé. Le découpage initial en 29 tâches réparties équitablement entre les 4 membres (10 à 11 pts chacun) et l’estimation par Planning Poker ont permis de tenir la charge prévue.
-- Difficultés rencontrées : aucune difficulté bloquante n’a empêché la livraison des fonctionnalités. Les principaux points de vigilance ont porté sur la coordination autour des tâches partagées (ex. US6 répartie sur plusieurs membres avec la tâche T17) et le maintien de la non-régression lors de l’intégration du pattern Strategy et de la CI.
+- On avait une capacité de 44 points, dont 43 engagés sur les US1 à US11 et 1 point de marge.
+- Les 11 US ont été développées, testées et validées sur `main`.
+- Le total fait 1 + 5 + 8 + 5 + 3 + 5 + 2 + 1 + 3 + 8 + 2 = 43 points.
+- On a donc tenu les 43 points prévus, soit 97,7 % de la capacité. La marge est restée disponible.
+- Le découpage en 29 tâches et le Planning Poker nous ont aidés à répartir la charge, avec 10 à 11 points par personne.
+- Aucun blocage n’a empêché la livraison. Il a surtout fallu se coordonner sur l’US6 et garder les anciens tests au vert pendant l’intégration de Strategy et de la CI.
 
-### Détermination du reste à faire (RAF) :
+### Reste à faire
 
-- User Stories non réalisées : aucune (0 pt).
-- User Stories partiellement réalisées : aucune (0 pt).
-- Fonctionnalités restant à tester : des classes existantes héritées du dépôt restent sans couverture de tests à l’issue du Sprint 1 (dao/, start/, RobotManager, DeplacementAspirateur et DeplacementRapide).
-- Anomalies restant à corriger : aucune anomalie bloquante ouverte sur le périmètre livré du Sprint 1.
-- Travaux de conception restant à finaliser : mise à jour des diagrammes UML, et décision d’architecture à trancher concernant Aspirateur.java / DeplacementAspirateur.java.
-- Dette technique identifiée : collision de nommage entre dao/FileReader.java et java.io.FileReader, ainsi que refactoring de start/ReadFile.java.
-- Travaux liés à la qualité du code et à l’intégration continue : création d’un README.md complet à la racine du dépôt (seul README-STRATEGY.md est présent), intégration du rapport JaCoCo et de l’analyse SonarQube Cloud dans la CI avec vérification de la Quality Gate, et systématisation des revues de code via Pull Request.
-- Intégration dans le Sprint 2 : aucun point de fonctionnalité du Sprint 1 n’est à reporter. En revanche, les travaux de tests, de dette technique, de conception et de qualité identifiés ci-dessus sont directement intégrés dans le backlog du Sprint 2 (notamment via US13, US14, US15, US17, US21 et US22). 
+- Les US non faites ou partielles représentaient 0 point.
+- Il restait des classes peu ou pas couvertes dans `dao/`, `start/`, `RobotManager`, `DeplacementAspirateur` et `DeplacementRapide`.
+- Aucun problème bloquant n’était ouvert sur les fonctions livrées.
+- Il fallait mettre à jour les UML et décider comment garder `Aspirateur` et `DeplacementAspirateur`.
+- Il fallait régler la collision entre `dao/FileReader.java` et `java.io.FileReader`, puis revoir `start/ReadFile.java`.
+- Il restait à compléter le README, ajouter JaCoCo et SonarQube Cloud à la CI, vérifier la Quality Gate et faire les revues sur les PR.
 
-<<<<<<< HEAD
+On a repris ces tâches dans le backlog du Sprint 2, surtout dans les US13, US14, US15, US17, US21 et US22.
+
 ## Capacités et limites des robots — décision de conception
 
-Cette section décrit les comportements implémentés sur la branche `Lilian` au moment de la rédaction. Elle précise la décision concernant `Aspirateur` et `DeplacementAspirateur`.
+Voici les comportements relevés sur la branche de travail à la fin du Sprint 1 et le choix retenu pour l’aspirateur.
 
 ### Tondeuse
 
@@ -110,6 +109,3 @@ Cette section décrit les comportements implémentés sur la branche `Lilian` au
 Nous conservons `Aspirateur` comme un type de robot distinct qui implémente `IRobot`, ainsi que `DeplacementAspirateur` comme stratégie dédiée. L’aspirateur partage avec la tondeuse les notions de grille 2D, de case, d’orientation et de commandes de déplacement ; l’interface commune permet donc de les piloter à travers le même contrat. En revanche, leur règle d’avance reste propre à chaque robot : la tondeuse avance d’une distance liée à son mode, tandis que l’aspirateur avance jusqu’à un obstacle ou au bord.
 
 Le drone reste en dehors de `IRobot` tant que cette interface impose les types `Grille` et `Case`. Le faire entrer dans ce contrat nécessiterait de revoir l’abstraction commune pour représenter une position indépendante du support 2D ou 3D.
-
-=======
->>>>>>> origin/main
