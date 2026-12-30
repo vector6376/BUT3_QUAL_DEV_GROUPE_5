@@ -67,12 +67,12 @@ La lecture du réglage de protection de `main` a renvoyé 404. La liste des rule
 
 ### Reste à faire
 
-- US non faites ou partielles : 0 point.
-- Tests : il restait des classes peu ou pas couvertes dans `dao/`, `start/`, `RobotManager`, `DeplacementAspirateur` et `DeplacementRapide`.
-- Anomalies : aucun problème bloquant n’était ouvert sur les fonctions livrées.
-- Conception : mettre à jour les UML et décider comment garder `Aspirateur` et `DeplacementAspirateur`.
-- Dette technique : régler la collision entre `dao/FileReader.java` et `java.io.FileReader`, puis revoir `start/ReadFile.java`.
-- Qualité et CI : compléter le README, ajouter JaCoCo et SonarQube Cloud à la CI, vérifier la Quality Gate et faire les revues sur les PR.
+- Les US non faites ou partielles représentaient 0 point.
+- Il restait des classes peu ou pas couvertes dans `dao/`, `start/`, `RobotManager`, `DeplacementAspirateur` et `DeplacementRapide`.
+- Aucun problème bloquant n’était ouvert sur les fonctions livrées.
+- Il fallait mettre à jour les UML et décider comment garder `Aspirateur` et `DeplacementAspirateur`.
+- Il fallait régler la collision entre `dao/FileReader.java` et `java.io.FileReader`, puis revoir `start/ReadFile.java`.
+- Il restait à compléter le README, ajouter JaCoCo et SonarQube Cloud à la CI, vérifier la Quality Gate et faire les revues sur les PR.
 
 On a repris ces tâches dans le backlog du Sprint 2, surtout dans les US13, US14, US15, US17, US21 et US22.
 
