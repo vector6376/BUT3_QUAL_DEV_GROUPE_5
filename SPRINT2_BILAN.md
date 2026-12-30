@@ -39,18 +39,18 @@ Le principal écart observable concerne l’intégration des derniers complémen
 | Nombre de tests unitaires | 58 | 190 en local | +132 |
 | Nombre de tests en échec | 0 | 0 en local | Stable |
 | Couverture du code | 74,4 % JaCoCo, instructions | 88,5 % JaCoCo, instructions | +14,1 points |
-| Duplication du code | 0,0 % globale sur Sonar | 0,0 % sur le code nouveau de la PR 15 | Périmètres différents |
+| Duplication du code | 0,0 % globale sur Sonar | 0,0 % sur le code nouveau de la PR 16 | Périmètres différents |
 | Dette technique | Collision `FileReader` et refactoring `ReadFile` identifiés, dette Sonar 0 | `LecteurFichier` remplace `FileReader`, `ReadFile` utilise le lecteur, dette Sonar globale non relevée | Refactoring réalisé, mesure globale à confirmer |
-| Problèmes de fiabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 15, note globale non relevée | Périmètres différents |
-| Problèmes de maintenabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 15, note globale non relevée | Périmètres différents |
+| Problèmes de fiabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 16, note globale non relevée | Périmètres différents |
+| Problèmes de maintenabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 16, note globale non relevée | Périmètres différents |
 | Problèmes de sécurité | Voir le relevé T0 | Non renseigné dans ce bilan | Non évaluée |
 | Security Hotspots non examinés | Voir le relevé T0 | Non renseigné dans ce bilan | Non évaluée |
-| Quality Gate | Passed sur `main` au T0 | Passed sur la PR 15 | Résultat de la branche de travail à confirmer |
-| État du pipeline CI | Succès sur `main` au T0 | Succès sur `dev` avant les changements de cette branche | CI de la branche à confirmer |
+| Quality Gate | Passed sur `main` au T0 | Passed sur la PR 16, commit `e413551` | Périmètres différents |
+| État du pipeline CI | Succès sur `main` au T0 | Succès sur la PR 16, commit `e413551` | Stable pour ce commit |
 
-La couverture Sonar globale au T0 était de 75,5 %. Le contrôle de la PR 15 indique 100,0 % de couverture sur le code nouveau. Ces valeurs ne se comparent pas directement. Les mesures globales Sonar du Sprint 2 ne sont pas disponibles dans les éléments consultés.
+La couverture Sonar globale au T0 était de 75,5 %. Le contrôle de la PR 16 indique 91,1 % de couverture sur le code nouveau. Ces valeurs ne se comparent pas directement. Les mesures globales Sonar du Sprint 2 ne sont pas disponibles dans les éléments consultés.
 
-Les 190 tests et la couverture locale proviennent de `mvn -B clean verify` et de `target/site/jacoco/jacoco.xml`. Les branches atteignent 83,9 % et les lignes 90,2 %. Le [relevé T0](SPRINT2_T0.md), la [CI de dev](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/actions/runs/52179916855) et les [contrôles de la PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15/checks) donnent les références utilisées.
+Les 190 tests et la couverture locale proviennent de `mvn -B clean verify` et de `target/site/jacoco/jacoco.xml`. Les branches atteignent 83,9 % et les lignes 90,2 %. Le [relevé T0](SPRINT2_T0.md) et les [contrôles de la PR 16](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/16/checks) donnent les références utilisées.
 
 ## Qualité et améliorations
 
@@ -58,7 +58,7 @@ Les tests ajoutés couvrent la grille 3D, les en-têtes, les déplacements de l�
 
 `LecteurFichier`, `RobotManager` et `DeplacementRapide` ont désormais respectivement 96,8 %, 100 % et 100 % de lignes couvertes. `DeplacementAspirateur` atteint 86,7 %. Les anciens points d’entrée de démonstration `ReadFile` et `DemarreTondeuse` restent à 0 % sur les lignes. Le nouveau lanceur est testé pour le drone, le mode rapide et un fichier absent. Les anciens points d’entrée pourront être testés davantage si leur comportement évolue.
 
-Le contrôle de la PR 15 indique 0 nouvelle anomalie et une Quality Gate passée. Les mesures globales et les éventuelles anomalies restantes demandent encore une validation sur la version intégrée. Les éléments non mesurés sont laissés ouverts. Les [notes de revue](docs/revues-sprint2.md) portent sur les PR 14 et 15 après leur fusion.
+Le contrôle de la PR 16 indique 0 nouvelle anomalie et une Quality Gate passée après ajout de tests pour le lanceur. La couverture du code nouveau est passée de 73,3 % à 91,1 %. Les mesures globales et les éventuelles anomalies restantes demandent encore une validation sur la version intégrée. Les éléments non mesurés sont laissés ouverts. Les [notes de revue](docs/revues-sprint2.md) portent sur les PR 14 et 15 après leur fusion.
 
 ## Actions restantes
 
