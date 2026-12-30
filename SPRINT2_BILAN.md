@@ -36,9 +36,9 @@ Le principal écart observable concerne l’intégration des derniers complémen
 | Vélocité prévisionnelle | 44 pts de capacité | 43 pts de capacité, 42 engagés | −1 pt de capacité |
 | Vélocité réelle | 43 pts | Non arrêtée | À calculer après validation |
 | RAF en points d’effort | 0 pt pour les US | 21 pts conditionnels, voir bilan Agile | À confirmer |
-| Nombre de tests unitaires | 58 | 187 en local | +129 |
+| Nombre de tests unitaires | 58 | 190 en local | +132 |
 | Nombre de tests en échec | 0 | 0 en local | Stable |
-| Couverture du code | 74,4 % JaCoCo, instructions | 87,6 % JaCoCo, instructions | +13,2 points |
+| Couverture du code | 74,4 % JaCoCo, instructions | 88,5 % JaCoCo, instructions | +14,1 points |
 | Duplication du code | 0,0 % globale sur Sonar | 0,0 % sur le code nouveau de la PR 15 | Périmètres différents |
 | Dette technique | Collision `FileReader` et refactoring `ReadFile` identifiés, dette Sonar 0 | `LecteurFichier` remplace `FileReader`, `ReadFile` utilise le lecteur, dette Sonar globale non relevée | Refactoring réalisé, mesure globale à confirmer |
 | Problèmes de fiabilité | Note A, 0 problème ouvert sur Sonar | 0 nouvelle anomalie sur la PR 15, note globale non relevée | Périmètres différents |
@@ -50,7 +50,7 @@ Le principal écart observable concerne l’intégration des derniers complémen
 
 La couverture Sonar globale au T0 était de 75,5 %. Le contrôle de la PR 15 indique 100,0 % de couverture sur le code nouveau. Ces valeurs ne se comparent pas directement. Les mesures globales Sonar du Sprint 2 ne sont pas disponibles dans les éléments consultés.
 
-Les 187 tests et la couverture locale proviennent de `mvn -B clean verify` et de `target/site/jacoco/jacoco.xml`. Les branches atteignent 82,9 % et les lignes 89,6 %. Le [relevé T0](SPRINT2_T0.md), la [CI de dev](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/actions/runs/52179916855) et les [contrôles de la PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15/checks) donnent les références utilisées.
+Les 190 tests et la couverture locale proviennent de `mvn -B clean verify` et de `target/site/jacoco/jacoco.xml`. Les branches atteignent 83,9 % et les lignes 90,2 %. Le [relevé T0](SPRINT2_T0.md), la [CI de dev](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/actions/runs/52179916855) et les [contrôles de la PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15/checks) donnent les références utilisées.
 
 ## Qualité et améliorations
 
