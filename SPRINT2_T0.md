@@ -5,7 +5,7 @@ Relevé effectué le 23/12/2026 avant les modifications du Sprint 2.
 ## Référence Git
 
 - Commit mesuré : `23112d7`
-- `origin/main` pointe sur ce commit. Le checkout local était sur `dev`, au même commit que `origin/main`.
+- Au moment du relevé, `origin/main` pointait sur ce commit. Le checkout local était sur `dev`, au même commit que `origin/main`.
 - La branche locale `main` était en retard de sept commits ; elle n'a pas servi au relevé.
 
 ## Tests et couverture locale
@@ -76,7 +76,6 @@ La lecture du réglage de protection de `main` a renvoyé 404. La liste des rule
 - Travaux liés à la qualité du code et à l’intégration continue : création d’un README.md complet à la racine du dépôt (seul README-STRATEGY.md est présent), intégration du rapport JaCoCo et de l’analyse SonarQube Cloud dans la CI avec vérification de la Quality Gate, et systématisation des revues de code via Pull Request.
 - Intégration dans le Sprint 2 : aucun point de fonctionnalité du Sprint 1 n’est à reporter. En revanche, les travaux de tests, de dette technique, de conception et de qualité identifiés ci-dessus sont directement intégrés dans le backlog du Sprint 2 (notamment via US13, US14, US15, US17, US21 et US22). 
 
-<<<<<<< HEAD
 ## Capacités et limites des robots — décision de conception
 
 Cette section décrit les comportements implémentés sur la branche `Lilian` au moment de la rédaction. Elle précise la décision concernant `Aspirateur` et `DeplacementAspirateur`.
@@ -110,6 +109,3 @@ Cette section décrit les comportements implémentés sur la branche `Lilian` au
 Nous conservons `Aspirateur` comme un type de robot distinct qui implémente `IRobot`, ainsi que `DeplacementAspirateur` comme stratégie dédiée. L’aspirateur partage avec la tondeuse les notions de grille 2D, de case, d’orientation et de commandes de déplacement ; l’interface commune permet donc de les piloter à travers le même contrat. En revanche, leur règle d’avance reste propre à chaque robot : la tondeuse avance d’une distance liée à son mode, tandis que l’aspirateur avance jusqu’à un obstacle ou au bord.
 
 Le drone reste en dehors de `IRobot` tant que cette interface impose les types `Grille` et `Case`. Le faire entrer dans ce contrat nécessiterait de revoir l’abstraction commune pour représenter une position indépendante du support 2D ou 3D.
-
-=======
->>>>>>> origin/main
