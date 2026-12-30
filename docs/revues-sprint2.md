@@ -1,15 +1,15 @@
 # Revues du Sprint 2
 
-Ces notes proviennent d’une revue technique assistée après la fusion des PR 14 et 15. Elles ne constituent pas une approbation GitHub de Mattéo. Une revue avant fusion reste nécessaire pour les prochaines PR.
-
 ## PR 14, erreurs d’exécution
 
-[PR 14](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/14) introduit le contrôle de compatibilité et le numéro d’instruction dans les erreurs. Les instructions pour robots au sol et drones conservent leurs contrôles de type. Les tests couvrent les instructions incompatibles, les erreurs en cours de mission et la conservation de la position après un refus.
+La [PR 14](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/14) ajoute la vérification du type de robot et le numéro de l’instruction dans les erreurs. Les tests couvrent les instructions incompatibles, les erreurs pendant une mission et la position du robot après un refus.
 
-La méthode `accepte` par défaut accepte tout robot non nul. Une nouvelle instruction réservée à un type de robot doit donc redéfinir cette méthode. Les instructions existantes le font. Cette convention mérite d’être rappelée lors de l’ajout d’un type d’instruction.
+Un point à garder en tête pour la suite, `accepte` accepte par défaut tous les robots non nuls. Si on ajoute une instruction réservée à un type de robot, il faut redéfinir cette méthode. Les instructions actuelles le font déjà.
 
-## PR 15, non-régression
+## PR 15, tests de non-régression
 
-[PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15) ajoute des scénarios pour les bords de grille, les obstacles, les limites du drone et les missions interrompues. Les assertions vérifient les positions et les erreurs attendues. Les tests de stratégie restent séparés de l’exécuteur.
+La [PR 15](https://github.com/vector6376/BUT3_QUAL_DEV_GROUPE_5/pull/15) ajoute des tests sur les bords de grille, les obstacles, les limites du drone et les missions qui s’arrêtent en cours de route. Les tests vérifient les positions et les erreurs attendues. Les tests des stratégies restent séparés de ceux de l’exécuteur.
 
-Les contrôles CI de cette PR ont réussi. Aucun point bloquant n’a été relevé dans les scénarios examinés.
+La CI de la PR est passée. Aucun problème bloquant n’a été relevé dans les scénarios relus.
+
+Les deux PR étaient déjà fusionnées au moment de cette relecture. Pour les prochaines, on fera la relecture avant la fusion.
